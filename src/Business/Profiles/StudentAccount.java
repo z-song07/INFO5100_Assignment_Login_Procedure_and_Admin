@@ -4,11 +4,18 @@
  * and open the template in the editor.
  */
 package Business.Profiles;
+import Business.UserAccounts.UserAccount;
 
 /**
  *
  * @author kal bugrara
  */
-public class StudentAccount {
+public class StudentAccount extends UserAccount{
+    
+    public StudentAccount(Profile profile, String un, String pw) {
+        super(profile, un, pw);
+    }
+    
+    
     
 }

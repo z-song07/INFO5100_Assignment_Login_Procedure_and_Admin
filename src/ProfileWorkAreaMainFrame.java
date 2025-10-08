@@ -57,7 +57,10 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
         PasswordTextField = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
         CardSequencePanel = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
+        WelcomeJPanel = new javax.swing.JPanel();
+        lblTitle = new javax.swing.JLabel();
+        lblRegister = new javax.swing.JLabel();
+        btnRegister = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -116,10 +119,54 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
 
         CardSequencePanel.setLayout(new java.awt.CardLayout());
 
-        jLabel3.setFont(new java.awt.Font("Dialog", 0, 24)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(102, 153, 255));
-        jLabel3.setText("Education Going Digital .... Info 5100 ");
-        CardSequencePanel.add(jLabel3, "card2");
+        WelcomeJPanel.setMaximumSize(new java.awt.Dimension(327, 32767));
+
+        lblTitle.setFont(new java.awt.Font("Dialog", 1, 36)); // NOI18N
+        lblTitle.setForeground(new java.awt.Color(102, 153, 255));
+        lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitle.setText("Welcome to MSIS");
+
+        lblRegister.setFont(new java.awt.Font("Segoe UI", 2, 18)); // NOI18N
+        lblRegister.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblRegister.setText("Register here as a student:");
+
+        btnRegister.setText("Register");
+        btnRegister.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegisterActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout WelcomeJPanelLayout = new javax.swing.GroupLayout(WelcomeJPanel);
+        WelcomeJPanel.setLayout(WelcomeJPanelLayout);
+        WelcomeJPanelLayout.setHorizontalGroup(
+            WelcomeJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(lblRegister, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(WelcomeJPanelLayout.createSequentialGroup()
+                .addGap(299, 299, 299)
+                .addComponent(btnRegister, javax.swing.GroupLayout.DEFAULT_SIZE, 121, Short.MAX_VALUE)
+                .addGap(297, 297, 297))
+            .addGroup(WelcomeJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, WelcomeJPanelLayout.createSequentialGroup()
+                    .addGap(6, 6, 6)
+                    .addComponent(lblTitle, javax.swing.GroupLayout.DEFAULT_SIZE, 711, Short.MAX_VALUE)))
+        );
+        WelcomeJPanelLayout.setVerticalGroup(
+            WelcomeJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, WelcomeJPanelLayout.createSequentialGroup()
+                .addContainerGap(355, Short.MAX_VALUE)
+                .addComponent(lblRegister)
+                .addGap(42, 42, 42)
+                .addComponent(btnRegister)
+                .addGap(124, 124, 124))
+            .addGroup(WelcomeJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, WelcomeJPanelLayout.createSequentialGroup()
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 292, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(271, Short.MAX_VALUE)))
+        );
+
+        CardSequencePanel.add(WelcomeJPanel, "card3");
 
         SplitHomeArea.setRightComponent(CardSequencePanel);
 
@@ -181,6 +228,10 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_PasswordTextFieldActionPerformed
 
+    private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
+        
+    }//GEN-LAST:event_btnRegisterActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -224,10 +275,13 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
     private javax.swing.JTextField PasswordTextField;
     private javax.swing.JSplitPane SplitHomeArea;
     private javax.swing.JTextField UserNameTextField;
+    private javax.swing.JPanel WelcomeJPanel;
     private javax.swing.JPanel actionsidejpanel;
+    private javax.swing.JButton btnRegister;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel lblRegister;
+    private javax.swing.JLabel lblTitle;
     // End of variables declaration//GEN-END:variables
 }

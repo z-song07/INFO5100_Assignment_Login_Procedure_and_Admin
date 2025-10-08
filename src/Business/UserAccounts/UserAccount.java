@@ -6,6 +6,8 @@
 package Business.UserAccounts;
 
 import Business.Profiles.Profile;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 
 
@@ -18,6 +20,9 @@ public class UserAccount {
     Profile profile;
     String username;
     String password;
+    SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    String lastActivityTime;
+    String lastUpdatedTime;
     
     public UserAccount (Profile profile, String un, String pw){
         username = un;
@@ -29,27 +34,55 @@ public class UserAccount {
     public String getPersonId(){
         return profile.getPerson().getPersonId();
     }
+    
     public String getUserLoginName(){
         return username;
     }
 
-        public boolean isMatch(String id){
+    public boolean isMatch(String id){
         if(getPersonId().equals(id)) return true;
         return false;
     }
-        public boolean IsValidUser(String un, String pw){
+    public boolean IsValidUser(String un, String pw){
         
-            if (username.equalsIgnoreCase(un) && password.equals(pw)) return true;
-            else return false;
+        if (username.equalsIgnoreCase(un) && password.equals(pw)) return true;
+        else return false;
         
-        }
-        public String getRole(){
-            return profile.getRole();
-        }
+    }
+    
+    public String getRole(){
+        return profile.getRole();
+    }
         
-        public Profile getAssociatedPersonProfile(){
-            return profile;
+    public Profile getAssociatedPersonProfile(){
+        return profile;
+    }
+    
+    public void setLastActivityTime() {
+        Date currentTime = new Date();
+        lastActivityTime = formatter.format(currentTime);
+    }
+    
+    public String getLastActivityTime() {
+        // handle  if the user never logged in
+        if (lastActivityTime == null) {
+            return "Never logged in";
         }
+        return lastActivityTime;
+    }
+    
+    public void setLastUpdatedTime() {
+        Date currentTime = new Date();
+        lastUpdatedTime = formatter.format(currentTime);
+    }
+    
+    public String getLastUpdatedTime() {
+        // handle  if the user never updated
+        if (lastUpdatedTime == null) {
+            return "Never updated";
+        }
+        return lastUpdatedTime;
+    }
         
     @Override
         public String toString(){
