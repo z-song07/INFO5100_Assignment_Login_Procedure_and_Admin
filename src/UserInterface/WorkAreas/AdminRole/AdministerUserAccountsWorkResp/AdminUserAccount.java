@@ -6,6 +6,7 @@
 package UserInterface.WorkAreas.AdminRole.AdministerUserAccountsWorkResp;
 
 import Business.UserAccounts.UserAccount;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 /**
@@ -27,8 +28,14 @@ public class AdminUserAccount extends javax.swing.JPanel {
         CardSequencePanel = jp;
         selecteduseraccount= sua;
         initComponents();
+        
         //display user details here
-
+        fieldUsername.setText(selecteduseraccount.getUserLoginName());
+        fieldPassword.setText(selecteduseraccount.getPassword());
+        fieldProfile.setText(selecteduseraccount.getAssociatedPersonProfile().getPerson().getName());
+        
+        fieldUsername.setEditable(false);
+        fieldProfile.setEditable(false);
     }
 
     /**
@@ -40,58 +47,106 @@ public class AdminUserAccount extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Back = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
-        Back1 = new javax.swing.JButton();
+        lblTitle = new javax.swing.JLabel();
+        btnBack = new javax.swing.JButton();
+        lblUsername = new javax.swing.JLabel();
+        lblPassword = new javax.swing.JLabel();
+        lblProfile = new javax.swing.JLabel();
+        btnUpdate = new javax.swing.JButton();
+        fieldUsername = new javax.swing.JTextField();
+        fieldPassword = new javax.swing.JTextField();
+        fieldProfile = new javax.swing.JTextField();
 
         setBackground(new java.awt.Color(0, 153, 153));
         setLayout(null);
 
-        Back.setText("Update>>");
-        Back.addActionListener(new java.awt.event.ActionListener() {
+        lblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
+        lblTitle.setText("Administer User Account");
+        add(lblTitle);
+        lblTitle.setBounds(21, 20, 550, 28);
+
+        btnBack.setText("<< Back");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BackActionPerformed(evt);
+                btnBackActionPerformed(evt);
             }
         });
-        add(Back);
-        Back.setBounds(480, 290, 100, 32);
+        add(btnBack);
+        btnBack.setBounds(40, 290, 100, 23);
 
-        jLabel2.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
-        jLabel2.setText("Administer User Account");
-        add(jLabel2);
-        jLabel2.setBounds(21, 20, 550, 29);
+        lblUsername.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblUsername.setText("Username:");
+        add(lblUsername);
+        lblUsername.setBounds(80, 90, 90, 16);
 
-        Back1.setText("<< Back");
-        Back1.addActionListener(new java.awt.event.ActionListener() {
+        lblPassword.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblPassword.setText("Password:");
+        add(lblPassword);
+        lblPassword.setBounds(70, 150, 100, 16);
+
+        lblProfile.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblProfile.setText("Profile Name:");
+        add(lblProfile);
+        lblProfile.setBounds(80, 200, 90, 16);
+
+        btnUpdate.setText("Update");
+        btnUpdate.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                Back1ActionPerformed(evt);
+                btnUpdateActionPerformed(evt);
             }
         });
-        add(Back1);
-        Back1.setBounds(40, 290, 100, 32);
+        add(btnUpdate);
+        btnUpdate.setBounds(460, 290, 100, 23);
+
+        fieldUsername.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                fieldUsernameActionPerformed(evt);
+            }
+        });
+        add(fieldUsername);
+        fieldUsername.setBounds(220, 90, 160, 22);
+        add(fieldPassword);
+        fieldPassword.setBounds(220, 140, 160, 22);
+        add(fieldProfile);
+        fieldProfile.setBounds(220, 200, 160, 22);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
-        // TODO add your handling code here:
-
-        CardSequencePanel.remove(this);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
-
-    }//GEN-LAST:event_BackActionPerformed
-
-    private void Back1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Back1ActionPerformed
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         // TODO add your handling code here:
          CardSequencePanel.remove(this);
         ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        
 
+    }//GEN-LAST:event_btnBackActionPerformed
 
-    }//GEN-LAST:event_Back1ActionPerformed
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+        // TODO add your handling code here:
+        String newPassword = fieldPassword.getText();
+        
+        if(newPassword.isBlank() | newPassword.length() < 4) {
+            JOptionPane.showMessageDialog(this, "Invalid Password. Password requires at least 4 characters", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        selecteduseraccount.setPassword(newPassword);
+        
+        JOptionPane.showMessageDialog(this, "Account successfully updated.", "Information", JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_btnUpdateActionPerformed
+
+    private void fieldUsernameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fieldUsernameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_fieldUsernameActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton Back;
-    private javax.swing.JButton Back1;
-    private javax.swing.JLabel jLabel2;
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnUpdate;
+    private javax.swing.JTextField fieldPassword;
+    private javax.swing.JTextField fieldProfile;
+    private javax.swing.JTextField fieldUsername;
+    private javax.swing.JLabel lblPassword;
+    private javax.swing.JLabel lblProfile;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JLabel lblUsername;
     // End of variables declaration//GEN-END:variables
 
 }

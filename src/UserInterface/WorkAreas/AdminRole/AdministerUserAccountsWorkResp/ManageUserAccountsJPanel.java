@@ -8,6 +8,7 @@ package UserInterface.WorkAreas.AdminRole.AdministerUserAccountsWorkResp;
 import Business.Business;
 import Business.UserAccounts.UserAccount;
 import Business.UserAccounts.UserAccountDirectory;
+import javax.swing.JOptionPane;
 
 
 import javax.swing.JPanel;
@@ -31,6 +32,7 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
         CardSequencePanel = jp;
         this.business = bz;
         initComponents();
+        
         refreshTable();
 
     }
@@ -40,13 +42,12 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
         //clear table
         DefaultTableModel model = (DefaultTableModel) UserAccountTable.getModel();
         model.setRowCount(0);
-        
-        //get user accounts list
+       
+        // get the user directory
         UserAccountDirectory uad = business.getUserAccountDirectory();
-
+        
         //populate table
         for (UserAccount ua : uad.getUserAccountList()) {
-
             Object[] row = new Object[5];
             row[0] = ua;
             row[1] = ua.getRole();
@@ -70,10 +71,11 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
 
         Back = new javax.swing.JButton();
         Next = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        lblTable = new javax.swing.JLabel();
+        lblTitle = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         UserAccountTable = new javax.swing.JTable();
+        btnDelete = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(0, 153, 153));
         setLayout(null);
@@ -96,15 +98,15 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
         add(Next);
         Next.setBounds(500, 300, 80, 23);
 
-        jLabel1.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
-        jLabel1.setText("User Accounts");
-        add(jLabel1);
-        jLabel1.setBounds(30, 90, 190, 19);
+        lblTable.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        lblTable.setText("User Accounts");
+        add(lblTable);
+        lblTable.setBounds(30, 90, 190, 19);
 
-        jLabel2.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
-        jLabel2.setText("Manage User Accounts");
-        add(jLabel2);
-        jLabel2.setBounds(21, 20, 550, 28);
+        lblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
+        lblTitle.setText("Manage User Accounts");
+        add(lblTitle);
+        lblTitle.setBounds(21, 20, 550, 28);
 
         UserAccountTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -134,6 +136,15 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
 
         add(jScrollPane1);
         jScrollPane1.setBounds(30, 110, 550, 130);
+
+        btnDelete.setText("Delete");
+        btnDelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteActionPerformed(evt);
+            }
+        });
+        add(btnDelete);
+        btnDelete.setBounds(380, 300, 72, 23);
     }// </editor-fold>//GEN-END:initComponents
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
@@ -145,8 +156,14 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_BackActionPerformed
 
     private void NextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NextActionPerformed
-        // TODO add your handling code here:
-        if(selecteduseraccount==null) return;
+        // show warning if no account selected
+        if(selecteduseraccount==null) {
+            JOptionPane.showMessageDialog(this, "Please choose an account to view.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        
+        // go to the Adminisiter User Account Panel
         AdminUserAccount mppd = new AdminUserAccount(selecteduseraccount, CardSequencePanel);
         CardSequencePanel.add(mppd);
         ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
@@ -161,24 +178,54 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
         if (selectedrow < 0 || selectedrow > size - 1) {
             return;
         }
+        
         selecteduseraccount = (UserAccount) UserAccountTable.getValueAt(selectedrow, 0);
         if (selecteduseraccount == null) {
-            return;
-        
-        
-            
+            return;         
     }//GEN-LAST:event_UserAccountTableMousePressed
-    
     }
+    
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        // show warning if no account selected
+        if(selecteduseraccount==null) {
+            JOptionPane.showMessageDialog(this, "Please choose an account to delete.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        // ask user to confirm to delete account
+        int choice = JOptionPane.showConfirmDialog(this,"Do you want to delete this user account?", "Delete Account",JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+        // No, just return to the panel
+        if (choice ==JOptionPane.NO_OPTION) {
+            return;
+        }
+        
+        
+        // Yes, delete the account, refresh table, and change the selected user to null
+        if (choice == JOptionPane.YES_OPTION) {
+            UserAccountDirectory uad = business.getUserAccountDirectory();
+            uad.deleteUserAccount(selecteduseraccount);
+            selecteduseraccount = null;
+            refreshTable();
+            JOptionPane.showMessageDialog(this, "Account successfully deleted.", "Information", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        
+        
+        
+        
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Back;
     private javax.swing.JButton Next;
     private javax.swing.JTable UserAccountTable;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
+    private javax.swing.JButton btnDelete;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblTable;
+    private javax.swing.JLabel lblTitle;
     // End of variables declaration//GEN-END:variables
 
 }

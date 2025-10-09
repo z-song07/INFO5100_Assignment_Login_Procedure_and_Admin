@@ -12,14 +12,24 @@ package Business.Person;
 public class Person {
 
     String id;
+    String name;
 
-    public Person(String id) {
-
-        this.id = id;
+    public Person(String name) {
+        this.name = name;
+        id = NUID.generateId();
     }
 
     public String getPersonId() {
         return id;
+    }
+    
+    
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public boolean isMatch(String id) {
@@ -33,4 +43,6 @@ public class Person {
     public String toString() {
         return getPersonId();
     }
+
+    
 }
