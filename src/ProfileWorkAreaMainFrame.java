@@ -91,6 +91,11 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
         lblPassword.setText("Password");
 
         btnLogout.setText("Logout");
+        btnLogout.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLogoutActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout actionsidejpanelLayout = new javax.swing.GroupLayout(actionsidejpanel);
         actionsidejpanel.setLayout(actionsidejpanelLayout);
@@ -256,6 +261,22 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
     private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
         
     }//GEN-LAST:event_btnRegisterActionPerformed
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+    // hide log out button
+    btnLogout.setVisible(false);
+        
+    // show log in fields and button
+    lblUsername.setVisible(true);
+    lblPassword.setVisible(true);
+    fieldUserName.setVisible(true);
+    fieldPassword.setVisible(true);
+    btnLogin.setVisible(true);
+    
+    CardSequencePanel.removeAll();
+    CardSequencePanel.add("welcomeJPanel", WelcomeJPanel);
+            ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);  
+    }//GEN-LAST:event_btnLogoutActionPerformed
 
     /**
      * @param args the command line arguments
