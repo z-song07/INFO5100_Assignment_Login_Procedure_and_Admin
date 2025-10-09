@@ -14,6 +14,9 @@ public class Person {
     String id;
     String name;
 
+    String address;
+    String phone;
+
     public Person(String name) {
         this.name = name;
         id = NUID.generateId();
@@ -31,7 +34,23 @@ public class Person {
     public void setName(String name) {
         this.name = name;
     }
+    
+    public String getAddress() {
+        return address;
+    }
 
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+    
     public boolean isMatch(String id) {
         if (getPersonId().equals(id)) {
             return true;
