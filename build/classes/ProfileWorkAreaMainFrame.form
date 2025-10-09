@@ -55,9 +55,9 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="btnLogout" min="-2" max="-2" attributes="0"/>
                           <Component id="lblUsername" min="-2" max="-2" attributes="0"/>
-                          <Component id="UserNameTextField" min="-2" pref="130" max="-2" attributes="0"/>
+                          <Component id="fieldUserName" min="-2" pref="130" max="-2" attributes="0"/>
                           <Component id="lblPassword" min="-2" max="-2" attributes="0"/>
-                          <Component id="PasswordTextField" min="-2" pref="130" max="-2" attributes="0"/>
+                          <Component id="fieldPassword" min="-2" pref="130" max="-2" attributes="0"/>
                           <Component id="btnLogin" min="-2" pref="70" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="60" max="-2" attributes="0"/>
@@ -70,11 +70,11 @@
                       <EmptySpace min="50" pref="50" max="-2" attributes="0"/>
                       <Component id="lblUsername" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="4" pref="4" max="-2" attributes="0"/>
-                      <Component id="UserNameTextField" min="-2" max="-2" attributes="0"/>
+                      <Component id="fieldUserName" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
                       <Component id="lblPassword" min="-2" pref="20" max="-2" attributes="0"/>
                       <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                      <Component id="PasswordTextField" min="-2" max="-2" attributes="0"/>
+                      <Component id="fieldPassword" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="16" pref="16" max="-2" attributes="0"/>
                       <Component id="btnLogin" min="-2" pref="30" max="-2" attributes="0"/>
                       <EmptySpace pref="326" max="32767" attributes="0"/>
@@ -98,17 +98,17 @@
                 <Property name="text" type="java.lang.String" value="User Name"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JTextField" name="UserNameTextField">
+            <Component class="javax.swing.JTextField" name="fieldUserName">
               <Properties>
                 <Property name="text" type="java.lang.String" value="admin"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JTextField" name="PasswordTextField">
+            <Component class="javax.swing.JTextField" name="fieldPassword">
               <Properties>
                 <Property name="text" type="java.lang.String" value="****"/>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PasswordTextFieldActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="fieldPasswordActionPerformed"/>
               </Events>
             </Component>
             <Component class="javax.swing.JLabel" name="lblPassword">
