@@ -21,9 +21,9 @@ public class PersonDirectory {
 
     }
 
-    public Person newPerson(String id) {
+    public Person newPerson(String name) {
 
-        Person p = new Person(id);
+        Person p = new Person(name);
         personlist.add(p);
         return p;
     }

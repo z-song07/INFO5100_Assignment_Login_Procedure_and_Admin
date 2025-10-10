@@ -8,6 +8,7 @@ package UserInterface.WorkAreas.AdminRole.ManagePersonnelWorkResp;
 import Business.Business;
 import Business.Person.Person;
 import Business.Person.PersonDirectory;
+import java.awt.CardLayout;
 import javax.swing.JOptionPane;
 
 
@@ -74,6 +75,7 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblPersonnel = new javax.swing.JTable();
         btnDelete = new javax.swing.JButton();
+        btnAddPerson = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(0, 153, 153));
         setLayout(null);
@@ -130,6 +132,15 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
         });
         add(btnDelete);
         btnDelete.setBounds(380, 400, 72, 23);
+
+        btnAddPerson.setText("Add Person");
+        btnAddPerson.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddPersonActionPerformed(evt);
+            }
+        });
+        add(btnAddPerson);
+        btnAddPerson.setBounds(195, 400, 100, 23);
     }// </editor-fold>//GEN-END:initComponents
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
@@ -192,10 +203,19 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btnDeleteActionPerformed
 
+    private void btnAddPersonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddPersonActionPerformed
+            // redirect to create person jpanel
+        CreatePersonnelJPanel newPersonPanel = new CreatePersonnelJPanel();
+        CardSequencePanel.add("CreatePersonnelJPanel", newPersonPanel);
+        CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
+        layout.next(CardSequencePanel);
+    }//GEN-LAST:event_btnAddPersonActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Back;
     private javax.swing.JButton Next;
+    private javax.swing.JButton btnAddPerson;
     private javax.swing.JButton btnDelete;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblTitle;
