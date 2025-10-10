@@ -39,7 +39,7 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
 
     
     // This method re-populates table with updated data
-    private void refreshTable() {
+    void refreshTable() {
         // get the table model and clear it
         DefaultTableModel model = (DefaultTableModel) tblPersonnel.getModel();
         model.setRowCount(0);
@@ -53,7 +53,7 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
             row[2] = p;
             
             model.addRow(row);
-        }
+    }
         
         
         
@@ -205,7 +205,7 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
 
     private void btnAddPersonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddPersonActionPerformed
             // redirect to create person jpanel
-        CreatePersonnelJPanel newPersonPanel = new CreatePersonnelJPanel();
+        CreatePersonnelJPanel newPersonPanel = new CreatePersonnelJPanel(business, CardSequencePanel);
         CardSequencePanel.add("CreatePersonnelJPanel", newPersonPanel);
         CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
         layout.next(CardSequencePanel);

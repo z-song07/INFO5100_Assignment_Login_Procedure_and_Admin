@@ -4,6 +4,13 @@
  */
 package UserInterface.WorkAreas.AdminRole.ManagePersonnelWorkResp;
 
+import Business.Business;
+import Business.Person.Person;
+import java.awt.CardLayout;
+import java.awt.Component;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+
 /**
  *
  * @author csong
@@ -13,8 +20,13 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
     /**
      * Creates new form CreatePersonnelJPanel
      */
-    public CreatePersonnelJPanel() {
+    Business business;
+    JPanel CardSequencePanel;
+    
+    public CreatePersonnelJPanel(Business b, JPanel jp) {
         initComponents();
+        business = b;
+        CardSequencePanel = jp;
     }
 
     /**
@@ -26,21 +38,149 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        ltblTitle = new javax.swing.JLabel();
+        btnBack = new javax.swing.JButton();
+        btnAddPerson = new javax.swing.JButton();
+        lblName = new javax.swing.JLabel();
+        lblAddress = new javax.swing.JLabel();
+        lblPhone = new javax.swing.JLabel();
+        fieldName = new javax.swing.JTextField();
+        fieldAddress = new javax.swing.JTextField();
+        fieldPhone = new javax.swing.JTextField();
+
         setBackground(new java.awt.Color(153, 204, 255));
+
+        ltblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
+        ltblTitle.setText("Add Person Profile");
+
+        btnBack.setText("<< Back");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
+
+        btnAddPerson.setText("Add Person");
+        btnAddPerson.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddPersonActionPerformed(evt);
+            }
+        });
+
+        lblName.setText("Name:");
+
+        lblAddress.setText("Address:");
+
+        lblPhone.setText("Phone:");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 577, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(0, 18, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(ltblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(9, 9, 9)
+                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(330, 330, 330)
+                        .addComponent(btnAddPerson, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(0, 18, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(145, 145, 145)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblPhone)
+                    .addComponent(lblAddress)
+                    .addComponent(lblName))
+                .addGap(55, 55, 55)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(fieldPhone, javax.swing.GroupLayout.DEFAULT_SIZE, 136, Short.MAX_VALUE)
+                    .addComponent(fieldAddress)
+                    .addComponent(fieldName))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 446, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(0, 46, Short.MAX_VALUE)
+                .addComponent(ltblTitle)
+                .addGap(45, 45, 45)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblName)
+                    .addComponent(fieldName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(42, 42, 42)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblAddress)
+                    .addComponent(fieldAddress, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(37, 37, 37)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblPhone)
+                    .addComponent(fieldPhone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(122, 122, 122)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnBack)
+                    .addComponent(btnAddPerson))
+                .addGap(0, 46, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        // refresh the ManagePersonsJPanel
+        CardSequencePanel.remove(this);
+        Component[] componentArray = CardSequencePanel.getComponents();
+        Component component = componentArray[componentArray.length - 1];
+        ManagePersonsJPanel managePersonsPanel = (ManagePersonsJPanel) component;
+        managePersonsPanel.refreshTable();
+        CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
+        layout.previous(CardSequencePanel);
+    }//GEN-LAST:event_btnBackActionPerformed
+
+    private void btnAddPersonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddPersonActionPerformed
+        // get updated data
+        String name = fieldName.getText();
+        String address = fieldAddress.getText();
+        String phone = fieldPhone.getText();
+
+        if (name.isBlank()) {
+            JOptionPane.showMessageDialog(this, "The field Name is mandatory.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // check phone number if it is filled.
+        if (!phone.isBlank()) {
+            try {
+                Integer.parseInt(phone);
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "Please enter all numbers for phone number.", "Warning", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        }
+
+        // add person
+        Person newPerson = business.getPersonDirectory().newPerson(name);
+        newPerson.setAddress(address);
+        newPerson.setPhone(phone);
+
+        // add success message
+        JOptionPane.showMessageDialog(this, "Personnel successfully added.", "Information", JOptionPane.INFORMATION_MESSAGE);
+        
+        // clear field
+        fieldName.setText("");
+        fieldAddress.setText("");
+        fieldPhone.setText("");
+    }//GEN-LAST:event_btnAddPersonActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAddPerson;
+    private javax.swing.JButton btnBack;
+    private javax.swing.JTextField fieldAddress;
+    private javax.swing.JTextField fieldName;
+    private javax.swing.JTextField fieldPhone;
+    private javax.swing.JLabel lblAddress;
+    private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblPhone;
+    private javax.swing.JLabel ltblTitle;
     // End of variables declaration//GEN-END:variables
 }

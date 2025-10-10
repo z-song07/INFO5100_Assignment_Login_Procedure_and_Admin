@@ -8,12 +8,12 @@ package UserInterface.WorkAreas.RegisterStudent;
  *
  * @author csong
  */
-public class CreateStudentJPanel extends javax.swing.JPanel {
+public class RegisterStudentJPanel extends javax.swing.JPanel {
 
     /**
      * Creates new form CreateStudentJPanel
      */
-    public CreateStudentJPanel() {
+    public RegisterStudentJPanel() {
         initComponents();
     }
 
