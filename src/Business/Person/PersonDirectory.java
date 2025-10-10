@@ -39,4 +39,11 @@ public class PersonDirectory {
             return null; //not found after going through the whole list
          }
     
+    public void deletePerson(Person p) {
+        personlist.remove(p);
+    }
+            
+    public ArrayList<Person> getPersonDirectory() {
+        return personlist;
+    }
 }

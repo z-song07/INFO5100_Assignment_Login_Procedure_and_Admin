@@ -6,9 +6,13 @@
 package UserInterface.WorkAreas.AdminRole.ManagePersonnelWorkResp;
 
 import Business.Business;
+import Business.Person.Person;
+import Business.Person.PersonDirectory;
+import javax.swing.JOptionPane;
 
 
 import javax.swing.JPanel;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -21,6 +25,7 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
      */
     JPanel CardSequencePanel;
     Business business;
+    Person selectedPersonnel;
 
 
     public ManagePersonsJPanel(Business bz, JPanel jp) {
@@ -28,6 +33,29 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
         this.business = bz;
         initComponents();
 
+        refreshTable();
+    }
+
+    
+    // This method re-populates table with updated data
+    private void refreshTable() {
+        // get the table model and clear it
+        DefaultTableModel model = (DefaultTableModel) tblPersonnel.getModel();
+        model.setRowCount(0);
+        
+        // get the list of personnel in this business
+        PersonDirectory pd = business.getPersonDirectory();
+        for (Person p: pd.getPersonDirectory()) {
+            Object[] row = new Object[3];
+            row[0] = p.getName();
+            row[1] = p.getAddress();
+            row[2] = p;
+            
+            model.addRow(row);
+        }
+        
+        
+        
     }
 
 
@@ -42,8 +70,10 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
 
         Back = new javax.swing.JButton();
         Next = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        lblTitle = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblPersonnel = new javax.swing.JTable();
+        btnDelete = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(0, 153, 153));
         setLayout(null);
@@ -55,7 +85,7 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
             }
         });
         add(Back);
-        Back.setBounds(20, 260, 76, 32);
+        Back.setBounds(20, 400, 74, 23);
 
         Next.setText("Next >>");
         Next.addActionListener(new java.awt.event.ActionListener() {
@@ -64,16 +94,42 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
             }
         });
         add(Next);
-        Next.setBounds(500, 260, 80, 32);
+        Next.setBounds(520, 400, 80, 23);
 
-        jLabel1.setText("Name");
-        add(jLabel1);
-        jLabel1.setBounds(20, 60, 190, 16);
+        lblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
+        lblTitle.setText("Manage Personnel (HR)");
+        add(lblTitle);
+        lblTitle.setBounds(21, 20, 550, 28);
 
-        jLabel2.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
-        jLabel2.setText("Manage Personnel (HR)");
-        add(jLabel2);
-        jLabel2.setBounds(21, 20, 550, 29);
+        tblPersonnel.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Name", "Role", "NUID"
+            }
+        ));
+        tblPersonnel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                tblPersonnelMousePressed(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tblPersonnel);
+
+        add(jScrollPane1);
+        jScrollPane1.setBounds(20, 90, 590, 220);
+
+        btnDelete.setText("Delete");
+        btnDelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteActionPerformed(evt);
+            }
+        });
+        add(btnDelete);
+        btnDelete.setBounds(380, 400, 72, 23);
     }// </editor-fold>//GEN-END:initComponents
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
@@ -85,20 +141,66 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_BackActionPerformed
 
     private void NextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NextActionPerformed
-        // TODO add your handling code here:
+        // check if a person is selected
+        if (selectedPersonnel == null) {
+            JOptionPane.showMessageDialog(this, "Please select a personnel before viewing", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         
-        AdministerPersonJPanel mppd = new AdministerPersonJPanel(business, CardSequencePanel);
+        // redirect to view details
+        AdministerPersonJPanel mppd = new AdministerPersonJPanel(business,selectedPersonnel, CardSequencePanel);
         CardSequencePanel.add(mppd);
         ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
-
     }//GEN-LAST:event_NextActionPerformed
+
+    private void tblPersonnelMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblPersonnelMousePressed
+        // get the selected row (the person)
+        int size = tblPersonnel.getRowCount();
+        int selectedRow = tblPersonnel.getSelectionModel().getLeadSelectionIndex();
+        
+        if (selectedRow < 0 || selectedRow > size - 1) {
+            return;
+        }
+        
+        selectedPersonnel = (Person) tblPersonnel.getValueAt(selectedRow, 2);
+        
+    }//GEN-LAST:event_tblPersonnelMousePressed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        // check if there is a selected personnel
+        if (selectedPersonnel == null) {
+            JOptionPane.showMessageDialog(this, "Please select a personnel to delete.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        int choice = JOptionPane.showConfirmDialog(this, "Do you want to delete this personnel?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        
+        if (choice == JOptionPane.NO_OPTION) {
+            return;
+        }
+        
+        if (choice == JOptionPane.YES_OPTION) {
+            PersonDirectory pd= business.getPersonDirectory();
+            pd.deletePerson(selectedPersonnel);
+            selectedPersonnel = null;
+            refreshTable();
+            
+            // show success message
+            JOptionPane.showMessageDialog(this, "Personnel successfully deleted", "Information", JOptionPane.INFORMATION_MESSAGE);
+            return;
+            
+        }
+    }//GEN-LAST:event_btnDeleteActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Back;
     private javax.swing.JButton Next;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JTable tblPersonnel;
     // End of variables declaration//GEN-END:variables
+
 
 }

@@ -6,6 +6,8 @@
 package UserInterface.WorkAreas.AdminRole.ManagePersonnelWorkResp;
 
 import Business.Business;
+import Business.Person.Person;
+import javax.swing.JOptionPane;
 
 import javax.swing.JPanel;
 
@@ -19,20 +21,21 @@ public class AdministerPersonJPanel extends javax.swing.JPanel {
      * Creates new form ManageSuppliersJPanel
      */
     JPanel CardSequencePanel;
-
+    Person selectedPerson;
     Business business;
 
-    public AdministerPersonJPanel(Business bz, JPanel jp) {
+    public AdministerPersonJPanel(Business bz, Person p, JPanel jp) {
 
         CardSequencePanel = jp;
         this.business = bz;
+        selectedPerson = p;
         initComponents();
 
-
-    }
-
-    public void refreshTable() {
-
+        // populate fields
+        fieldName.setText(selectedPerson.getName());
+        fieldNUID.setText(selectedPerson.getPersonId());
+        fieldAddress.setText(selectedPerson.getAddress());
+        fieldPhone.setText(selectedPerson.getPhone());
     }
 
     /**
@@ -44,39 +47,132 @@ public class AdministerPersonJPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Back = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
+        ltblTitle = new javax.swing.JLabel();
+        btnBack = new javax.swing.JButton();
+        lblName = new javax.swing.JLabel();
+        lblNUID = new javax.swing.JLabel();
+        lblAddress = new javax.swing.JLabel();
+        btnUpdate = new javax.swing.JButton();
+        fieldName = new javax.swing.JTextField();
+        fieldNUID = new javax.swing.JTextField();
+        fieldPhone = new javax.swing.JTextField();
+        lblPhone = new javax.swing.JLabel();
+        fieldAddress = new javax.swing.JTextField();
 
         setBackground(new java.awt.Color(0, 153, 153));
         setLayout(null);
 
-        Back.setText("<< Back");
-        Back.addActionListener(new java.awt.event.ActionListener() {
+        ltblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
+        ltblTitle.setText("Manage Person Profile");
+        add(ltblTitle);
+        ltblTitle.setBounds(21, 20, 550, 28);
+
+        btnBack.setText("<< Back");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BackActionPerformed(evt);
+                btnBackActionPerformed(evt);
             }
         });
-        add(Back);
-        Back.setBounds(30, 290, 76, 32);
+        add(btnBack);
+        btnBack.setBounds(30, 360, 100, 23);
 
-        jLabel2.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
-        jLabel2.setText("Manage Person Profile");
-        add(jLabel2);
-        jLabel2.setBounds(21, 20, 550, 29);
+        lblName.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblName.setText("Name:");
+        add(lblName);
+        lblName.setBounds(90, 90, 90, 16);
+
+        lblNUID.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblNUID.setText("NUID:");
+        add(lblNUID);
+        lblNUID.setBounds(80, 150, 100, 16);
+
+        lblAddress.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblAddress.setText("Address:");
+        add(lblAddress);
+        lblAddress.setBounds(100, 200, 90, 16);
+
+        btnUpdate.setText("Update");
+        btnUpdate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnUpdateActionPerformed(evt);
+            }
+        });
+        add(btnUpdate);
+        btnUpdate.setBounds(470, 360, 100, 23);
+
+        fieldName.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                fieldNameActionPerformed(evt);
+            }
+        });
+        add(fieldName);
+        fieldName.setBounds(220, 90, 160, 22);
+        add(fieldNUID);
+        fieldNUID.setBounds(220, 150, 160, 22);
+        add(fieldPhone);
+        fieldPhone.setBounds(220, 250, 160, 22);
+
+        lblPhone.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblPhone.setText("Phone:");
+        add(lblPhone);
+        lblPhone.setBounds(137, 250, 50, 16);
+        add(fieldAddress);
+        fieldAddress.setBounds(220, 200, 160, 22);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         // TODO add your handling code here:
         CardSequencePanel.remove(this);
         ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
 
+    }//GEN-LAST:event_btnBackActionPerformed
 
-    }//GEN-LAST:event_BackActionPerformed
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+        // get updated data
+        String name = fieldName.getText();
+        String id = fieldNUID.getText();
+        String address = fieldAddress.getText();
+        String phone = fieldPhone.getText();
+        
+        if (name.isBlank() || id.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Fields Name and NUID are mandatory.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // check phone number
+        try {
+           Integer.parseInt(phone);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Please enter all numbers for phone number.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        //update
+        selectedPerson.setName(name);
+        selectedPerson.setPersonId(id);
+        selectedPerson.setAddress(address);
+        selectedPerson.setPhone(phone);
+        
+        JOptionPane.showMessageDialog(this, "Personnel successfully updated.", "Information", JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_btnUpdateActionPerformed
+
+    private void fieldNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fieldNameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_fieldNameActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton Back;
-    private javax.swing.JLabel jLabel2;
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnUpdate;
+    private javax.swing.JTextField fieldAddress;
+    private javax.swing.JTextField fieldNUID;
+    private javax.swing.JTextField fieldName;
+    private javax.swing.JTextField fieldPhone;
+    private javax.swing.JLabel lblAddress;
+    private javax.swing.JLabel lblNUID;
+    private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblPhone;
+    private javax.swing.JLabel ltblTitle;
     // End of variables declaration//GEN-END:variables
 
 }
