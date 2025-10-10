@@ -4,16 +4,19 @@
  */
 package UserInterface.WorkAreas.RegisterStudent;
 
+import Business.Business;
+import javax.swing.JPanel;
+
 /**
  *
  * @author csong
  */
-public class RegisterStudentJPanel extends javax.swing.JPanel {
+public class RegisterNewStudentJPanel extends javax.swing.JPanel {
 
     /**
      * Creates new form CreateStudentJPanel
      */
-    public RegisterStudentJPanel() {
+    public RegisterNewStudentJPanel(Business b, JPanel p) {
         initComponents();
     }
 

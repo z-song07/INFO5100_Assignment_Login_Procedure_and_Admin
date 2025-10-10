@@ -14,7 +14,9 @@ import Business.UserAccounts.UserAccountDirectory;
 
 import UserInterface.WorkAreas.AdminRole.AdminRoleWorkAreaJPanel;
 import UserInterface.WorkAreas.FacultyRole.FacultyWorkAreaJPanel;
+import UserInterface.WorkAreas.RegisterStudent.RegisterOptionsJPanel;
 import UserInterface.WorkAreas.StudentRole.StudentWorkAreaJPanel;
+import java.awt.CardLayout;
 import javax.swing.JPanel;
 
 /**
@@ -259,6 +261,10 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_fieldPasswordActionPerformed
 
     private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
+        RegisterOptionsJPanel registerPanel = new RegisterOptionsJPanel(business, CardSequencePanel);
+        CardSequencePanel.add("RegisterNewStudentJPanel", registerPanel);
+        CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
+        layout.next(CardSequencePanel);
         
     }//GEN-LAST:event_btnRegisterActionPerformed
 
@@ -275,7 +281,7 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
     
     CardSequencePanel.removeAll();
     CardSequencePanel.add("welcomeJPanel", WelcomeJPanel);
-            ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);  
+    ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);  
     }//GEN-LAST:event_btnLogoutActionPerformed
 
     /**
