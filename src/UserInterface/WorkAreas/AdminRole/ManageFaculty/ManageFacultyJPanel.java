@@ -4,6 +4,16 @@
  */
 package UserInterface.WorkAreas.AdminRole.ManageFaculty;
 
+import Business.Business;
+import Business.Profiles.FacultyDirectory;
+import Business.Profiles.FacultyProfile;
+import Business.Profiles.Profile;
+import Business.UserAccounts.UserAccount;
+import java.awt.CardLayout;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author csong
@@ -13,8 +23,16 @@ public class ManageFacultyJPanel extends javax.swing.JPanel {
     /**
      * Creates new form ManageFacultyJPanel
      */
-    public ManageFacultyJPanel() {
+    Business business;
+    JPanel CardSequencePanel;
+    FacultyProfile selectedFaculty;
+    
+    public ManageFacultyJPanel(Business b, JPanel cp) {
+        business = b;
+        CardSequencePanel = cp;
         initComponents();
+        
+        refreshTable();
     }
 
     /**
@@ -26,19 +44,240 @@ public class ManageFacultyJPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnBack = new javax.swing.JButton();
+        Next = new javax.swing.JButton();
+        lblTitle = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblFaculty = new javax.swing.JTable();
+        btnDelete = new javax.swing.JButton();
+        btnAdd = new javax.swing.JButton();
+
+        btnBack.setText("<< Back");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
+
+        Next.setText("Next >>");
+        Next.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NextActionPerformed(evt);
+            }
+        });
+
+        lblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
+        lblTitle.setText("Manage Faculty Profiles");
+
+        tblFaculty.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Person ID", "Name", "Department", "User Account"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblFaculty.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                tblFacultyMousePressed(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tblFaculty);
+
+        btnDelete.setText("Delete Profile");
+        btnDelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteActionPerformed(evt);
+            }
+        });
+
+        btnAdd.setText("Add Faculty");
+        btnAdd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 553, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(40, 40, 40)
+                .addComponent(btnBack)
+                .addGap(83, 83, 83)
+                .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(89, 89, 89)
+                .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(68, 68, 68)
+                .addComponent(Next, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(23, Short.MAX_VALUE))
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(1, 1, 1)
+                            .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 590, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 415, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(390, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnBack)
+                    .addComponent(btnAdd)
+                    .addComponent(btnDelete)
+                    .addComponent(Next))
+                .addGap(106, 106, 106))
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                    .addGap(0, 29, Short.MAX_VALUE)
+                    .addComponent(lblTitle)
+                    .addGap(42, 42, 42)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 200, Short.MAX_VALUE)))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        // TODO add your handling code here:
+        CardSequencePanel.remove(this);
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+        //       ((java.awt.CardLayout)CardSequencePanel.getLayout()).show(CardSequencePanel, "IdentifyEventTypes");
+    }//GEN-LAST:event_btnBackActionPerformed
+
+    private void NextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NextActionPerformed
+        // check if a person is selected
+        if (selectedFaculty == null) {
+            JOptionPane.showMessageDialog(this, "Please select a faculty before viewing", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // redirect to view details
+        AdministerFacultyJPanel asjp = new AdministerFacultyJPanel(business, selectedFaculty, CardSequencePanel);
+        CardSequencePanel.add(asjp);
+        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+    }//GEN-LAST:event_NextActionPerformed
+
+    private void tblFacultyMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblFacultyMousePressed
+        // get the selected row (the person)
+        int size = tblFaculty.getRowCount();
+        int selectedRow = tblFaculty.getSelectionModel().getLeadSelectionIndex();
+
+        if (selectedRow < 0 || selectedRow > size - 1) {
+            return;
+        }
+
+        selectedFaculty = (FacultyProfile) tblFaculty.getValueAt(selectedRow, 0);
+
+    }//GEN-LAST:event_tblFacultyMousePressed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        // check if there is a selected personnel
+        if (selectedFaculty == null) {
+            JOptionPane.showMessageDialog(this, "Please select a faculty profile to delete. (Will remove profile and account. Will not remove person)", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }        
+        
+        // Get the selected faculty's account, if any, to be delete
+        UserAccount selectedAccount = selectedFaculty.getUserAccountLinked();
+        
+        // Delete the Faculty's user account
+        if (selectedAccount!= null) {
+            business.getUserAccountDirectory().deleteUserAccount(selectedAccount);
+        }
+
+        int choice = JOptionPane.showConfirmDialog(this, "Do you want to delete this faculty Profile? (Will remove profile and account. Will not remove person.)", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+        if (choice == JOptionPane.NO_OPTION) {
+            return;
+        }
+
+        if (choice == JOptionPane.YES_OPTION) {
+            // Delete the faculty's user account
+            if (selectedAccount!= null) {
+                business.getUserAccountDirectory().deleteUserAccount(selectedAccount);
+            }
+            
+            // unlink from the person
+            selectedFaculty.getPerson().setProfile(null);
+            
+            // delete the Faculty profile
+            business.getFacultyDirectory().removeFaculty(selectedFaculty);            
+
+            selectedFaculty= null;
+            refreshTable();
+
+            // show success message
+            JOptionPane.showMessageDialog(this, "Faculty profile and associated account successfully deleted", "Information", JOptionPane.INFORMATION_MESSAGE);
+            return;
+
+        }
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        // redirect to create faculty jpanel
+        CreateFacultyJPanel newFacultyJPanel  = new CreateFacultyJPanel(business, CardSequencePanel);
+        CardSequencePanel.add("CreateFacultyJPanel", newFacultyJPanel );
+        CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
+        layout.next(CardSequencePanel);
+    }//GEN-LAST:event_btnAddActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton Next;
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JTable tblFaculty;
     // End of variables declaration//GEN-END:variables
+
+    void refreshTable() {
+        // get the table model and clear it
+        DefaultTableModel model = (DefaultTableModel) tblFaculty.getModel();
+        model.setRowCount(0);
+        
+        // to clear the selected mouse choice
+        tblFaculty.getSelectionModel().setLeadSelectionIndex(-1);
+        
+        FacultyDirectory fd = business.getFacultyDirectory();
+        for (FacultyProfile f: fd.getFacultyList()) {
+            Object[] row = new Object[4];
+            row[0] = f;
+            row[1] = f.getPerson().getName();
+            
+            // check if there is a department
+            if (f.getDepartment() == null){
+                row[2] = "Not Assigned";
+            } else {
+                row[2] = f.getDepartment();
+            }
+            
+            // check if there is an associated account
+            if (f.getUserAccountLinked() == null){
+                row[3] = "No Account";
+            } else {
+                // check if the account is the loggged in user
+                row[3] = f.getUserAccountLinked().getUserLoginName();
+            }
+            
+            model.addRow(row);
+        }
+    }
 }

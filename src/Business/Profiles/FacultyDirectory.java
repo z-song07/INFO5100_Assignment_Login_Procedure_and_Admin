@@ -40,4 +40,7 @@ public class FacultyDirectory {
         facultylist.remove(fp);
     }
     
+    public ArrayList<FacultyProfile> getFacultyList() {
+        return facultylist;
+    }
 }

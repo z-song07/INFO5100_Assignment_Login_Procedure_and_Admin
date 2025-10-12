@@ -50,7 +50,7 @@ public class ManageStudentJPanel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblStudent = new javax.swing.JTable();
         btnDelete = new javax.swing.JButton();
-        btnAddPerson = new javax.swing.JButton();
+        btnAddStudent = new javax.swing.JButton();
 
         btnBack.setText("<< Back");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -102,10 +102,10 @@ public class ManageStudentJPanel extends javax.swing.JPanel {
             }
         });
 
-        btnAddPerson.setText("Add Student");
-        btnAddPerson.addActionListener(new java.awt.event.ActionListener() {
+        btnAddStudent.setText("Add Student");
+        btnAddStudent.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAddPersonActionPerformed(evt);
+                btnAddStudentActionPerformed(evt);
             }
         });
 
@@ -117,7 +117,7 @@ public class ManageStudentJPanel extends javax.swing.JPanel {
                 .addGap(40, 40, 40)
                 .addComponent(btnBack)
                 .addGap(83, 83, 83)
-                .addComponent(btnAddPerson, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnAddStudent, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(89, 89, 89)
                 .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(68, 68, 68)
@@ -139,7 +139,7 @@ public class ManageStudentJPanel extends javax.swing.JPanel {
                 .addContainerGap(390, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnBack)
-                    .addComponent(btnAddPerson)
+                    .addComponent(btnAddStudent)
                     .addComponent(btnDelete)
                     .addComponent(Next))
                 .addGap(106, 106, 106))
@@ -229,20 +229,18 @@ public class ManageStudentJPanel extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btnDeleteActionPerformed
 
-    private void btnAddPersonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddPersonActionPerformed
+    private void btnAddStudentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddStudentActionPerformed
         // redirect to create person jpanel
         CreateStudentJPanel newStudentPanel = new CreateStudentJPanel(business, CardSequencePanel);
-        CardSequencePanel.add("CreatePersonnelJPanel", newStudentPanel);
+        CardSequencePanel.add("CreateStudentJPanel", newStudentPanel);
         CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
         layout.next(CardSequencePanel);
-    }//GEN-LAST:event_btnAddPersonActionPerformed
+    }//GEN-LAST:event_btnAddStudentActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton Back;
-    private javax.swing.JButton Back1;
     private javax.swing.JButton Next;
-    private javax.swing.JButton btnAddPerson;
+    private javax.swing.JButton btnAddStudent;
     private javax.swing.JButton btnBack;
     private javax.swing.JButton btnDelete;
     private javax.swing.JScrollPane jScrollPane1;

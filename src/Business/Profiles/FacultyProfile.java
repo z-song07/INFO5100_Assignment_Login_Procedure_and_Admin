@@ -12,9 +12,21 @@ import Business.Person.Person;
  */
 public class FacultyProfile extends Profile{
 
+    
+    String Department = null;
+    
     public FacultyProfile(Person p) {
         super(p);
     }
+    
+    public String getDepartment() {
+        return Department;
+    }
+
+    public void setDepartment(String Department) {
+        this.Department = Department;
+    }
+    
     
     @Override
     public String getRole() {
