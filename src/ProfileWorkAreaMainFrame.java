@@ -18,6 +18,7 @@ import UserInterface.WorkAreas.FacultyRole.FacultyWorkAreaJPanel;
 import UserInterface.WorkAreas.RegisterStudent.RegisterOptionsJPanel;
 import UserInterface.WorkAreas.StudentRole.StudentWorkAreaJPanel;
 import java.awt.CardLayout;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 /**
@@ -27,7 +28,7 @@ import javax.swing.JPanel;
 public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
 
     Business business;
-
+    UserAccount currentLoginUser;
     /**
      * Creates new form PricingMainFrame
      */
@@ -193,6 +194,14 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    public UserAccount getCurrentLoginUser() {
+        return currentLoginUser;
+    }
+    
+    public void setCurrentLoginUser(UserAccount ua) {
+        this.currentLoginUser = ua;
+    }
+    
     private void LoginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LoginButtonActionPerformed
         // TODO add your handling code here:
         //      WorkAreaJPanel ura = new WorkAreaJPanel(workareajpanl);
@@ -203,8 +212,14 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
         UserAccountDirectory uad = business.getUserAccountDirectory();
         UserAccount useraccount = uad.AuthenticateUser(un, pw);
         if (useraccount == null) {
+            JOptionPane.showMessageDialog(this, "The username and password doesn't match", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
+        
+        // record the current login user
+        useraccount.setLastActivityTime();
+        setCurrentLoginUser(useraccount);
+        
         StudentWorkAreaJPanel studentworkareajpanel;
         FacultyWorkAreaJPanel facultyworkarea;
         AdminRoleWorkAreaJPanel adminworkarea;
@@ -272,7 +287,9 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
     // hide log out button
     btnLogout.setVisible(false);
-        
+    
+    setCurrentLoginUser(null);
+    
     // show log in fields and button
     lblUsername.setVisible(true);
     lblPassword.setVisible(true);

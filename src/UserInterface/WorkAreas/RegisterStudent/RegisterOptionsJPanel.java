@@ -5,7 +5,10 @@
 package UserInterface.WorkAreas.RegisterStudent;
 
 import Business.Business;
+import Business.Profiles.Profile;
+import Business.Profiles.StudentProfile;
 import java.awt.CardLayout;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 /**
@@ -53,6 +56,11 @@ public class RegisterOptionsJPanel extends javax.swing.JPanel {
         lblQuestion.setText("Already have an NUID? Enter below:");
 
         btnYesID.setText("Submit");
+        btnYesID.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnYesIDActionPerformed(evt);
+            }
+        });
 
         btnNoID.setText("I don't have an NUID");
         btnNoID.addActionListener(new java.awt.event.ActionListener() {
@@ -67,7 +75,7 @@ public class RegisterOptionsJPanel extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(225, 225, 225)
-                .addComponent(lblTitle, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
+                .addComponent(lblTitle, javax.swing.GroupLayout.DEFAULT_SIZE, 188, Short.MAX_VALUE)
                 .addGap(214, 214, 214))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
@@ -92,7 +100,7 @@ public class RegisterOptionsJPanel extends javax.swing.JPanel {
                 .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(55, 55, 55)
                 .addComponent(lblQuestion)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
                 .addComponent(fieldNUID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(26, 26, 26)
                 .addComponent(btnYesID)
@@ -108,6 +116,33 @@ public class RegisterOptionsJPanel extends javax.swing.JPanel {
         CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
         layout.next(CardSequencePanel);
     }//GEN-LAST:event_btnNoIDActionPerformed
+
+    private void btnYesIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnYesIDActionPerformed
+        String nuid = fieldNUID.getText();
+        
+        // check if a student profile is found
+        StudentProfile foundProfile = business.getStudentDirectory().findStudentByNUID(nuid);
+        
+        // if not found, tell them to register without NUID
+        if (foundProfile == null) {
+            JOptionPane.showMessageDialog(this, "NUID not found! Please register without an NUID.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        } 
+        
+        // Check if user already has account
+        if(foundProfile.getUserAccountLinked() != null) {
+            JOptionPane.showMessageDialog(this, "There is an account associated with this NUID. Contact admin to reset password.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        JOptionPane.showMessageDialog(this, "NUID Found!", "Warning", JOptionPane.WARNING_MESSAGE);
+        fieldNUID.setText("");
+        
+        RegisterWithNUIDJPanel registerPanel = new RegisterWithNUIDJPanel(business, foundProfile,CardSequencePanel);
+        CardSequencePanel.add("RegisterWithNUIDJPanel", registerPanel);
+        CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
+        layout.next(CardSequencePanel);
+    }//GEN-LAST:event_btnYesIDActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

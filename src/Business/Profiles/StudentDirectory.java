@@ -42,6 +42,21 @@ public class StudentDirectory {
             return null; //not found after going through the whole list
     }
     
+    public StudentProfile findStudentByNUID(String nuid) {
+
+        for (StudentProfile sp : studentlist) {
+
+            String existingNUID = sp.getNUID();
+            // check if the NUID is NULL
+            if (existingNUID != null) {
+                if (sp.getNUID().equalsIgnoreCase(nuid)) {
+                    return sp;
+                }
+            }
+        }
+        return null;
+    }
+    
     public boolean isNUIDUnique(String nuid) {
         for (StudentProfile sp : studentlist) {
 

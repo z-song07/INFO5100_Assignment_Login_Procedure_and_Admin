@@ -5,6 +5,13 @@
 package UserInterface.WorkAreas.RegisterStudent;
 
 import Business.Business;
+import Business.Person.Person;
+import Business.ProfileWorkAreaMainFrame;
+import Business.Profiles.StudentProfile;
+import Business.UserAccounts.UserAccount;
+import UserInterface.WorkAreas.StudentRole.StudentWorkAreaJPanel;
+import java.awt.CardLayout;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 /**
@@ -16,7 +23,11 @@ public class RegisterNewStudentJPanel extends javax.swing.JPanel {
     /**
      * Creates new form CreateStudentJPanel
      */
+    Business business;
+    JPanel CardSequencePanel;
     public RegisterNewStudentJPanel(Business b, JPanel p) {
+        business = b;
+        CardSequencePanel = p;
         initComponents();
     }
 
@@ -30,41 +41,173 @@ public class RegisterNewStudentJPanel extends javax.swing.JPanel {
     private void initComponents() {
 
         lblAccount = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
+        lblName = new javax.swing.JLabel();
+        lblUsername = new javax.swing.JLabel();
+        lblPassword = new javax.swing.JLabel();
+        lblAddress = new javax.swing.JLabel();
+        fieldName = new javax.swing.JTextField();
+        fieldUsername = new javax.swing.JTextField();
+        fieldPassword = new javax.swing.JTextField();
+        fieldAddress = new javax.swing.JTextField();
+        btnCreate = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
+
+        setBackground(new java.awt.Color(204, 255, 255));
 
         lblAccount.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblAccount.setText("Register as Student");
+        lblAccount.setText("Register as Student (No NUID)");
 
-        jLabel1.setText("Please Enter Your NUID:");
+        lblName.setText("Name:");
+
+        lblUsername.setText("Username:");
+
+        lblPassword.setText("Password:");
+
+        lblAddress.setText("Address:");
+
+        btnCreate.setText("Create");
+        btnCreate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCreateActionPerformed(evt);
+            }
+        });
+
+        btnBack.setText("<<Back");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(254, 254, 254)
-                        .addComponent(lblAccount))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(162, 162, 162)
-                        .addComponent(jLabel1)))
-                .addContainerGap(214, Short.MAX_VALUE))
+                .addGap(219, 219, 219)
+                .addComponent(lblAccount, javax.swing.GroupLayout.PREFERRED_SIZE, 297, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(185, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(106, 106, 106)
+                .addComponent(btnBack)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnCreate)
+                .addGap(92, 92, 92))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(170, 170, 170)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblUsername)
+                    .addComponent(lblName)
+                    .addComponent(lblPassword)
+                    .addComponent(lblAddress))
+                .addGap(61, 61, 61)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(fieldName)
+                    .addComponent(fieldUsername)
+                    .addComponent(fieldPassword)
+                    .addComponent(fieldAddress, javax.swing.GroupLayout.DEFAULT_SIZE, 130, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(56, 56, 56)
                 .addComponent(lblAccount)
-                .addGap(76, 76, 76)
-                .addComponent(jLabel1)
-                .addContainerGap(255, Short.MAX_VALUE))
+                .addGap(50, 50, 50)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblName)
+                    .addComponent(fieldName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(46, 46, 46)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblUsername)
+                    .addComponent(fieldUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(61, 61, 61)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblPassword)
+                    .addComponent(fieldPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(55, 55, 55)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblAddress)
+                    .addComponent(fieldAddress, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(50, 50, 50)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnCreate)
+                    .addComponent(btnBack))
+                .addContainerGap(95, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnCreateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateActionPerformed
+        String name = fieldName.getText();
+        String username = fieldUsername.getText();
+        String password = fieldPassword.getText();
+        String address = fieldAddress.getText();
+
+        if (name.isBlank() || username.isBlank() || password.isBlank() || address.isBlank()) {
+            JOptionPane.showMessageDialog(this, "All fields are mandatory.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // validate if the username is unique
+        boolean isUniqueUN = business.getUserAccountDirectory().isUserNameUnique(username);
+            // if not unique
+        if (!isUniqueUN) {
+            JOptionPane.showMessageDialog(this, "Username must be unique.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        // validate if the password is at least 4 characters
+        if(password.length() < 4) {
+            JOptionPane.showMessageDialog(this, "Invalid Password. Password requires at least 4 characters", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        // create the new person
+        Person newPerson = business.getPersonDirectory().newPerson(name);
+        newPerson.setAddress(address);
+        
+        // create the new student profile
+        StudentProfile newStudent = business.getStudentDirectory().newStudentProfile(newPerson);
+        
+        // create the new account
+        UserAccount newAccount = business.getUserAccountDirectory().newUserAccount(newStudent, username, password);
+        newAccount.setLastUpdatedTime();
+
+        // add success message
+        JOptionPane.showMessageDialog(this, "You successfully registered as student! Please use the side bar to sign in!", "Information", JOptionPane.INFORMATION_MESSAGE);
+
+        // clear fields
+        fieldName.setText("");
+        fieldUsername.setText("");
+        fieldPassword.setText("");
+        fieldAddress.setText("");
+        
+        
+        CardSequencePanel.remove(this);
+        CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
+        layout.first(CardSequencePanel);
+        
+        
+    }//GEN-LAST:event_btnCreateActionPerformed
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        CardSequencePanel.remove(this);
+        CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
+        layout.previous(CardSequencePanel);
+    }//GEN-LAST:event_btnBackActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnCreate;
+    private javax.swing.JTextField fieldAddress;
+    private javax.swing.JTextField fieldName;
+    private javax.swing.JTextField fieldPassword;
+    private javax.swing.JTextField fieldUsername;
     private javax.swing.JLabel lblAccount;
+    private javax.swing.JLabel lblAddress;
+    private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblPassword;
+    private javax.swing.JLabel lblUsername;
     // End of variables declaration//GEN-END:variables
 }
