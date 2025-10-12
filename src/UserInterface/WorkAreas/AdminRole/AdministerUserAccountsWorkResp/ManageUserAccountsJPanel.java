@@ -126,17 +126,17 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
 
         UserAccountTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "User Name", "Name", "Status", "Last Activity", "Last Updated"
+                "User Name", "Name", "Last Activity", "Last Updated"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+                false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -235,6 +235,7 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
         // Yes, delete the account, refresh table, and change the selected user to null
         if (choice == JOptionPane.YES_OPTION) {
             UserAccountDirectory uad = business.getUserAccountDirectory();
+            selecteduseraccount.getAssociatedPersonProfile().setUserAccountLinked(null);
             uad.deleteUserAccount(selecteduseraccount);
             selecteduseraccount = null;
             refreshTable();
@@ -248,8 +249,8 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     private void btnCreateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateActionPerformed
-        CreateUserAccountJPanel createUserPanel = new CreateUserAccountJPanel();
-        CardSequencePanel.add("CreateUserAccountJPanel", createUserPanel);
+        DisplayNoAccountProfilesJPanel noAccountProfilesJPanel = new DisplayNoAccountProfilesJPanel(business, CardSequencePanel, this);
+        CardSequencePanel.add("DisplayNoAccountProfilesJPanel", noAccountProfilesJPanel);
         CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
         layout.next(CardSequencePanel);
     }//GEN-LAST:event_btnCreateActionPerformed

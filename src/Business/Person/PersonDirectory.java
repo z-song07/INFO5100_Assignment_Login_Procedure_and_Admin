@@ -5,6 +5,7 @@
  */
 package Business.Person;
 
+import Business.Profiles.Profile;
 import java.util.ArrayList;
 
 /**
@@ -45,5 +46,22 @@ public class PersonDirectory {
             
     public ArrayList<Person> getPersonDirectory() {
         return personlist;
+    }
+    
+    public ArrayList<Profile> getNoAccountProfiles() {
+        ArrayList<Profile> pendingProfiles = new ArrayList<>();
+        for (Person p: personlist) {
+            Profile assignedProfile = p.getProfile();
+            // check if the person has a profile
+            if (assignedProfile != null) {
+                // check if the person does NOT have an account
+                if(assignedProfile.getUserAccountLinked() == null) {
+                    // This person has profile but no account
+                    pendingProfiles.add(assignedProfile);
+                }
+            }
+            
+        }
+        return pendingProfiles;
     }
 }

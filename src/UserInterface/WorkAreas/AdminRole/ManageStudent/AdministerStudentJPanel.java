@@ -198,6 +198,16 @@ public class AdministerStudentJPanel extends javax.swing.JPanel {
             return;
         }
 
+        // validate if the NUID is unique
+        if (!NUID.isBlank()) {
+            boolean isUniqueNUID = business.getStudentDirectory().isNUIDUnique(NUID);
+            // if not unique
+            if (!isUniqueNUID) {
+                JOptionPane.showMessageDialog(this, "NUID must be unique.", "Warning", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        }
+        
         //update
         selectedStudent.getPerson().setName(name);
         

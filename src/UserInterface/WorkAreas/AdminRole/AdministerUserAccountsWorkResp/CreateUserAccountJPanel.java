@@ -4,6 +4,10 @@
  */
 package UserInterface.WorkAreas.AdminRole.AdministerUserAccountsWorkResp;
 
+import Business.Business;
+import Business.Profiles.Profile;
+import Business.UserAccounts.UserAccount;
+import Business.UserAccounts.UserAccountDirectory;
 import UserInterface.WorkAreas.AdminRole.ManagePersonnelWorkResp.ManagePersonsJPanel;
 import java.awt.CardLayout;
 import java.awt.Component;
@@ -20,9 +24,17 @@ public class CreateUserAccountJPanel extends javax.swing.JPanel {
      * Creates new form CreateUserAccountJPanel
      */
     JPanel CardSequencePanel;
-    
-    public CreateUserAccountJPanel() {
+    Profile selectedProfile;
+    Business business;
+    DisplayNoAccountProfilesJPanel sourcejp;
+    public CreateUserAccountJPanel(Business b, Profile p,JPanel jp, DisplayNoAccountProfilesJPanel source) {
+        business = b;
+        selectedProfile = p;
+        CardSequencePanel = jp;
+        sourcejp = source;
         initComponents();
+        
+        
     }
 
     /**
@@ -38,11 +50,9 @@ public class CreateUserAccountJPanel extends javax.swing.JPanel {
         btnBack = new javax.swing.JButton();
         lblUsername = new javax.swing.JLabel();
         lblPassword = new javax.swing.JLabel();
-        lblProfile = new javax.swing.JLabel();
-        btnUpdate = new javax.swing.JButton();
+        btnCreate = new javax.swing.JButton();
         fieldUsername = new javax.swing.JTextField();
         fieldPassword = new javax.swing.JTextField();
-        fieldProfile = new javax.swing.JTextField();
 
         lblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lblTitle.setText("Create User Account");
@@ -60,13 +70,10 @@ public class CreateUserAccountJPanel extends javax.swing.JPanel {
         lblPassword.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblPassword.setText("Password:");
 
-        lblProfile.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblProfile.setText("Profile Name:");
-
-        btnUpdate.setText("Update");
-        btnUpdate.addActionListener(new java.awt.event.ActionListener() {
+        btnCreate.setText("Create");
+        btnCreate.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnUpdateActionPerformed(evt);
+                btnCreateActionPerformed(evt);
             }
         });
 
@@ -97,15 +104,10 @@ public class CreateUserAccountJPanel extends javax.swing.JPanel {
                             .addGap(50, 50, 50)
                             .addComponent(fieldPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGroup(layout.createSequentialGroup()
-                            .addGap(59, 59, 59)
-                            .addComponent(lblProfile, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(50, 50, 50)
-                            .addComponent(fieldProfile, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(layout.createSequentialGroup()
                             .addGap(19, 19, 19)
                             .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(320, 320, 320)
-                            .addComponent(btnUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(btnCreate, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGap(0, 0, Short.MAX_VALUE)))
         );
         layout.setVerticalGroup(
@@ -125,41 +127,45 @@ public class CreateUserAccountJPanel extends javax.swing.JPanel {
                             .addGap(10, 10, 10)
                             .addComponent(lblPassword))
                         .addComponent(fieldPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGap(34, 34, 34)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(lblProfile)
-                        .addComponent(fieldProfile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGap(68, 68, 68)
+                    .addGap(124, 124, 124)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addComponent(btnBack)
-                        .addComponent(btnUpdate))
+                        .addComponent(btnCreate))
                     .addGap(0, 0, Short.MAX_VALUE)))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         // TODO add your handling code here:
+        sourcejp.refreshTable();
         CardSequencePanel.remove(this);
-        Component[] componentArray = CardSequencePanel.getComponents();
-        Component component = componentArray[componentArray.length - 1];
-        ManageUserAccountsJPanel manageUsersJPanel = (ManageUserAccountsJPanel) component;
-        manageUsersJPanel.refreshTable();
         CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
         layout.previous(CardSequencePanel);
     }//GEN-LAST:event_btnBackActionPerformed
 
-    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
-        // TODO add your handling code here:
+    private void btnCreateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateActionPerformed
+        UserAccountDirectory ud = business.getUserAccountDirectory();
+        String newUsername = fieldUsername.getText();
+        
+        if (newUsername.isBlank() || !ud.isUserNameUnique(newUsername)) {
+            JOptionPane.showMessageDialog(this, "Invalid Username. Username must be unique and cannot be blank", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
         String newPassword = fieldPassword.getText();
 
-        if(newPassword.isBlank() | newPassword.length() < 4) {
+        if(newPassword.isBlank() || newPassword.length() < 4) {
             JOptionPane.showMessageDialog(this, "Invalid Password. Password requires at least 4 characters", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
-//        selecteduseraccount.setPassword(newPassword);
-
-        JOptionPane.showMessageDialog(this, "Account successfully updated.", "Information", JOptionPane.INFORMATION_MESSAGE);
-    }//GEN-LAST:event_btnUpdateActionPerformed
+        UserAccount newAccount = ud.newUserAccount(selectedProfile, newUsername, newPassword);
+        newAccount.setLastUpdatedTime();
+        JOptionPane.showMessageDialog(this, "Account successfully created.", "Information", JOptionPane.INFORMATION_MESSAGE);
+        
+        fieldPassword.setText("");
+        fieldUsername.setText("");
+        selectedProfile = null;
+    }//GEN-LAST:event_btnCreateActionPerformed
 
     private void fieldUsernameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fieldUsernameActionPerformed
         // TODO add your handling code here:
@@ -168,12 +174,10 @@ public class CreateUserAccountJPanel extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
-    private javax.swing.JButton btnUpdate;
+    private javax.swing.JButton btnCreate;
     private javax.swing.JTextField fieldPassword;
-    private javax.swing.JTextField fieldProfile;
     private javax.swing.JTextField fieldUsername;
     private javax.swing.JLabel lblPassword;
-    private javax.swing.JLabel lblProfile;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JLabel lblUsername;
     // End of variables declaration//GEN-END:variables

@@ -122,6 +122,16 @@ public class CreateStudentJPanel extends javax.swing.JPanel {
             return;
         }
         
+        // validate if the NUID is unique
+        if (!NUID.isBlank()) {
+            boolean isUniqueNUID = business.getStudentDirectory().isNUIDUnique(NUID);
+            // if not unique
+            if (!isUniqueNUID) {
+                JOptionPane.showMessageDialog(this, "NUID must be unique.", "Warning", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        }
+        
         // create the new person
         Person newPerson = business.getPersonDirectory().newPerson(name);
         

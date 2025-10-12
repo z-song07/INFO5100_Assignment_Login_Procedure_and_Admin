@@ -74,6 +74,20 @@ public class UserAccountDirectory {
         useraccountlist.remove(ua);
     }
      
+    public boolean isUserNameUnique(String un) {
+        for (UserAccount ua : useraccountlist) {
+
+            String currentAccountName = ua.getUserLoginName();
+            // check if the account name exist
+            if (currentAccountName != null) {
+                if (currentAccountName.equalsIgnoreCase(un)) {
+                    return false;// not unique
+                }
+            }
+        }
+        return true; // unique
+    }
+    
     public ArrayList<UserAccount> getUserAccountList(){
          return useraccountlist;
     }
