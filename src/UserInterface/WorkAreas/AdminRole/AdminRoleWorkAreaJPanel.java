@@ -14,6 +14,7 @@ import Business.Business;
 import Business.UserAccounts.UserAccount;
 import UserInterface.WorkAreas.AdminRole.AdministerUserAccountsWorkResp.ManageUserAccountsJPanel;
 import UserInterface.WorkAreas.AdminRole.ManagePersonnelWorkResp.ManagePersonsJPanel;
+import UserInterface.WorkAreas.AdminRole.ManageStudent.ManageStudentJPanel;
 import UserInterface.WorkAreas.Common.ManageProfileJPanel;
 import java.awt.CardLayout;
 
@@ -184,7 +185,11 @@ public class AdminRoleWorkAreaJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnRegisterPersonsActionPerformed
 
     private void btnManageStudentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageStudentsActionPerformed
-        // TODO add your handling code here:
+
+        ManageStudentJPanel manageStudentJPanel = new ManageStudentJPanel(business, CardSequencePanel);
+        CardSequencePanel.add("ManageStudentJPanel", manageStudentJPanel);
+        CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
+        layout.next(CardSequencePanel);
 
     }//GEN-LAST:event_btnManageStudentsActionPerformed
 

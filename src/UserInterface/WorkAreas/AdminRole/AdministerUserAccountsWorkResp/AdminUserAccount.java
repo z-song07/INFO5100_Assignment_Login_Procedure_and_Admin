@@ -6,6 +6,8 @@
 package UserInterface.WorkAreas.AdminRole.AdministerUserAccountsWorkResp;
 
 import Business.UserAccounts.UserAccount;
+import java.awt.CardLayout;
+import java.awt.Component;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
@@ -56,6 +58,7 @@ public class AdminUserAccount extends javax.swing.JPanel {
         fieldUsername = new javax.swing.JTextField();
         fieldPassword = new javax.swing.JTextField();
         fieldProfile = new javax.swing.JTextField();
+        jLabel1 = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(0, 153, 153));
         setLayout(null);
@@ -109,13 +112,21 @@ public class AdminUserAccount extends javax.swing.JPanel {
         fieldPassword.setBounds(220, 140, 160, 22);
         add(fieldProfile);
         fieldProfile.setBounds(220, 200, 160, 22);
+
+        jLabel1.setText("You can only update user's password");
+        add(jLabel1);
+        jLabel1.setBounds(200, 250, 210, 16);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         // TODO add your handling code here:
          CardSequencePanel.remove(this);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
-        
+        Component[] componentArray = CardSequencePanel.getComponents();
+        Component component = componentArray[componentArray.length - 1];
+        ManageUserAccountsJPanel manageUsersJPanel = (ManageUserAccountsJPanel) component;
+        manageUsersJPanel.refreshTable();
+        CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
+        layout.previous(CardSequencePanel);
 
     }//GEN-LAST:event_btnBackActionPerformed
 
@@ -143,6 +154,7 @@ public class AdminUserAccount extends javax.swing.JPanel {
     private javax.swing.JTextField fieldPassword;
     private javax.swing.JTextField fieldProfile;
     private javax.swing.JTextField fieldUsername;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblPassword;
     private javax.swing.JLabel lblProfile;
     private javax.swing.JLabel lblTitle;

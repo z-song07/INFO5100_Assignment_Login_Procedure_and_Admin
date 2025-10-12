@@ -14,6 +14,7 @@ import Business.Person.Person;
 public class StudentProfile extends Profile {
 
     Person person;
+    String NUID = null;
 //    Transcript transcript;
     //   EmploymentHistroy employmenthistory;
 
@@ -22,6 +23,14 @@ public class StudentProfile extends Profile {
 
 //        transcript = new Transcript(this);
 //        employmenthistory = new EmploymentHistroy();
+    }
+    
+    public void setNUID(String id) {
+        NUID = id;
+    }
+    
+    public String getNUID() {
+        return NUID;
     }
 
     @Override
@@ -32,5 +41,6 @@ public class StudentProfile extends Profile {
     public boolean isMatch(String id) {
         return person.getPersonId().equals(id);
     }
+    
 
 }

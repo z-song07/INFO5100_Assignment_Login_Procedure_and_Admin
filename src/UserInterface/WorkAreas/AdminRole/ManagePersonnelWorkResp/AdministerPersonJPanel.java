@@ -7,6 +7,13 @@ package UserInterface.WorkAreas.AdminRole.ManagePersonnelWorkResp;
 
 import Business.Business;
 import Business.Person.Person;
+import Business.Profiles.EmployeeProfile;
+import Business.Profiles.FacultyProfile;
+import Business.Profiles.Profile;
+import Business.Profiles.StudentProfile;
+import Business.UserAccounts.UserAccount;
+import java.awt.CardLayout;
+import java.awt.Component;
 import javax.swing.JOptionPane;
 
 import javax.swing.JPanel;
@@ -23,19 +30,44 @@ public class AdministerPersonJPanel extends javax.swing.JPanel {
     JPanel CardSequencePanel;
     Person selectedPerson;
     Business business;
+    Profile currentAssignedProfile;
+    String currentRole = null;
+    
 
-    public AdministerPersonJPanel(Business bz, Person p, JPanel jp) {
+    public AdministerPersonJPanel(Business bz, UserAccount currentAdmin, Person p, JPanel jp) {
 
         CardSequencePanel = jp;
         this.business = bz;
         selectedPerson = p;
         initComponents();
+        
 
         // populate fields
         fieldName.setText(selectedPerson.getName());
-        fieldNUID.setText(selectedPerson.getPersonId());
+        fieldPersonID.setText(selectedPerson.getPersonId());
         fieldAddress.setText(selectedPerson.getAddress());
         fieldPhone.setText(selectedPerson.getPhone());
+        
+        
+        // populate the role combobox
+        currentAssignedProfile = selectedPerson.getProfile();
+        if (currentAssignedProfile != null) {
+            currentRole = currentAssignedProfile.getRole();
+        }
+        populateRoleComboBox(currentRole);
+        
+        // not allow to update Person ID
+        fieldPersonID.setEditable(false);
+        
+        // admin can only view their account here
+        if (currentAdmin.isMatch(p.getPersonId())) {
+            fieldName.setEditable(false);
+            fieldAddress.setEditable(false);
+            fieldPhone.setEditable(false);
+            cbAssignRole.setEditable(false);
+            btnUpdate.setEnabled(false);
+            lblTitle.setText("Manage Person Profile (View Only)");
+        }
     }
 
     /**
@@ -47,25 +79,27 @@ public class AdministerPersonJPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        ltblTitle = new javax.swing.JLabel();
+        lblTitle = new javax.swing.JLabel();
         btnBack = new javax.swing.JButton();
         lblName = new javax.swing.JLabel();
         lblID = new javax.swing.JLabel();
         lblAddress = new javax.swing.JLabel();
         btnUpdate = new javax.swing.JButton();
         fieldName = new javax.swing.JTextField();
-        fieldNUID = new javax.swing.JTextField();
+        fieldPersonID = new javax.swing.JTextField();
         fieldPhone = new javax.swing.JTextField();
         lblPhone = new javax.swing.JLabel();
         fieldAddress = new javax.swing.JTextField();
+        lblRole = new javax.swing.JLabel();
+        cbAssignRole = new javax.swing.JComboBox<>();
 
         setBackground(new java.awt.Color(0, 153, 153));
         setLayout(null);
 
-        ltblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
-        ltblTitle.setText("Manage Person Profile");
-        add(ltblTitle);
-        ltblTitle.setBounds(21, 20, 550, 28);
+        lblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
+        lblTitle.setText("Manage Person Profile");
+        add(lblTitle);
+        lblTitle.setBounds(40, 20, 550, 28);
 
         btnBack.setText("<< Back");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -74,22 +108,22 @@ public class AdministerPersonJPanel extends javax.swing.JPanel {
             }
         });
         add(btnBack);
-        btnBack.setBounds(30, 360, 100, 23);
+        btnBack.setBounds(50, 360, 100, 23);
 
         lblName.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblName.setText("Name:");
         add(lblName);
-        lblName.setBounds(90, 90, 90, 16);
+        lblName.setBounds(110, 90, 90, 16);
 
         lblID.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblID.setText("Person ID:");
         add(lblID);
-        lblID.setBounds(80, 150, 100, 16);
+        lblID.setBounds(100, 150, 100, 16);
 
         lblAddress.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblAddress.setText("Address:");
         add(lblAddress);
-        lblAddress.setBounds(100, 200, 90, 16);
+        lblAddress.setBounds(120, 200, 90, 16);
 
         btnUpdate.setText("Update");
         btnUpdate.addActionListener(new java.awt.event.ActionListener() {
@@ -98,7 +132,7 @@ public class AdministerPersonJPanel extends javax.swing.JPanel {
             }
         });
         add(btnUpdate);
-        btnUpdate.setBounds(470, 360, 100, 23);
+        btnUpdate.setBounds(490, 360, 100, 23);
 
         fieldName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -106,73 +140,180 @@ public class AdministerPersonJPanel extends javax.swing.JPanel {
             }
         });
         add(fieldName);
-        fieldName.setBounds(220, 90, 160, 22);
-        add(fieldNUID);
-        fieldNUID.setBounds(220, 150, 160, 22);
+        fieldName.setBounds(240, 90, 160, 22);
+        add(fieldPersonID);
+        fieldPersonID.setBounds(240, 150, 160, 22);
         add(fieldPhone);
-        fieldPhone.setBounds(220, 250, 160, 22);
+        fieldPhone.setBounds(240, 250, 160, 22);
 
         lblPhone.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblPhone.setText("Phone:");
         add(lblPhone);
-        lblPhone.setBounds(137, 250, 50, 16);
+        lblPhone.setBounds(160, 260, 50, 16);
         add(fieldAddress);
-        fieldAddress.setBounds(220, 200, 160, 22);
+        fieldAddress.setBounds(240, 200, 160, 22);
+
+        lblRole.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblRole.setText("Role:");
+        add(lblRole);
+        lblRole.setBounds(150, 310, 50, 16);
+
+        cbAssignRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cbAssignRole.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cbAssignRoleActionPerformed(evt);
+            }
+        });
+        add(cbAssignRole);
+        cbAssignRole.setBounds(240, 310, 160, 22);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void populateRoleComboBox(String role) {
+        cbAssignRole.removeAllItems();
+        cbAssignRole.addItem("Admin");
+        cbAssignRole.addItem("Faculty");
+        cbAssignRole.addItem("Student");
+        cbAssignRole.addItem("Unassigned");
+        
+        if (role != null) {
+            cbAssignRole.setSelectedItem(role); 
+        } else {
+            cbAssignRole.setSelectedItem("Unassigned");
+        }
+    }
+    
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         // TODO add your handling code here:
         CardSequencePanel.remove(this);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
-
+        Component[] componentArray = CardSequencePanel.getComponents();
+        Component component = componentArray[componentArray.length - 1];
+        ManagePersonsJPanel managePersonsJPanel = (ManagePersonsJPanel) component;
+        managePersonsJPanel.refreshTable();
+        CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
+        layout.previous(CardSequencePanel);
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
         // get updated data
         String name = fieldName.getText();
-        String id = fieldNUID.getText();
         String address = fieldAddress.getText();
         String phone = fieldPhone.getText();
+        String selectedRole = (String)cbAssignRole.getSelectedItem();
         
-        if (name.isBlank() || id.isBlank()) {
-            JOptionPane.showMessageDialog(this, "Fields Name and NUID are mandatory.", "Warning", JOptionPane.WARNING_MESSAGE);
+        if (name.isBlank() || selectedRole == null) {
+            JOptionPane.showMessageDialog(this, "Name and Role are mandatory.", "Warning", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         // check phone number
-        try {
-           Integer.parseInt(phone);
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Please enter all numbers for phone number.", "Warning", JOptionPane.WARNING_MESSAGE);
-            return;
+        if (!phone.isBlank()){
+            try {
+               Integer.parseInt(phone);
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "Please enter all numbers for phone number.", "Warning", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
         }
         
         //update
         selectedPerson.setName(name);
-        //selectedPerson.setPersonId(id);
         selectedPerson.setAddress(address);
         selectedPerson.setPhone(phone);
         
+        // if the new selected role is no the same role as before, update the role/profile
+        if (!selectedRole.equals(currentRole)) {
+            handlesRoleUpdate(selectedRole);
+        }
+        
         JOptionPane.showMessageDialog(this, "Personnel successfully updated.", "Information", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_btnUpdateActionPerformed
-
+    
+    private void handlesRoleUpdate(String sr) {
+        Profile newProfile = null;
+        UserAccount associatedAccount = null;
+        
+        
+        
+        
+        // deleted the profile
+        if (currentAssignedProfile != null) {
+            // get the associated account
+            associatedAccount =  currentAssignedProfile.getUserAccountLinked();
+        
+            //remove from employeedirectory
+            if (currentAssignedProfile instanceof EmployeeProfile) {
+                business.getEmployeeDirectory().removeEmployee((EmployeeProfile)currentAssignedProfile);
+            }
+        
+            else if (currentAssignedProfile instanceof StudentProfile) {
+                business.getStudentDirectory().removeStudent((StudentProfile)currentAssignedProfile);
+            }
+            else if (currentAssignedProfile instanceof FacultyProfile) {
+                business.getFacultyDirectory().removeFaculty((FacultyProfile)currentAssignedProfile);
+            }
+            
+            // unlink the person from the profile
+            selectedPerson.setProfile(null);
+        }
+        
+        // create the new profile
+        if (sr.equals("Unassigned")) {
+            if (associatedAccount != null) {
+                // delete the old account
+                business.getUserAccountDirectory().deleteUserAccount(associatedAccount);
+            }
+            
+        } else if (sr.equals("Admin")) {
+                newProfile = business.getEmployeeDirectory().newEmployeeProfile(selectedPerson);
+        } else if (sr.equals("Student")) {
+                newProfile = business.getStudentDirectory().newStudentProfile(selectedPerson);
+        } else if (sr.equals("Faculty")) {
+                newProfile = business.getFacultyDirectory().newFacultyProfile(selectedPerson);
+        }
+        
+        
+        // link associated account to the new profile
+        if (newProfile != null) {
+            if (associatedAccount != null) {
+                associatedAccount.setProfile(newProfile);
+                newProfile.setUserAccountLinked(associatedAccount);
+                
+                // update the lastUpdatedTime for the account
+                associatedAccount.setLastUpdatedTime();
+            }
+        }
+        // the person is already linked to the profile when creating the profile, so no need to explicitly link them
+        currentAssignedProfile = newProfile;
+    }
+    
+    
     private void fieldNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fieldNameActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_fieldNameActionPerformed
+
+    private void cbAssignRoleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbAssignRoleActionPerformed
+
+    }//GEN-LAST:event_cbAssignRoleActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JComboBox<String> cbAssignRole;
     private javax.swing.JTextField fieldAddress;
-    private javax.swing.JTextField fieldNUID;
     private javax.swing.JTextField fieldName;
+    private javax.swing.JTextField fieldPersonID;
     private javax.swing.JTextField fieldPhone;
     private javax.swing.JLabel lblAddress;
     private javax.swing.JLabel lblID;
     private javax.swing.JLabel lblName;
     private javax.swing.JLabel lblPhone;
-    private javax.swing.JLabel ltblTitle;
+    private javax.swing.JLabel lblRole;
+    private javax.swing.JLabel lblTitle;
     // End of variables declaration//GEN-END:variables
+
+
+
+    
 
 }

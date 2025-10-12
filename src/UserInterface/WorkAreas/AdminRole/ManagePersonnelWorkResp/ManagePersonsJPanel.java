@@ -54,7 +54,7 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
         DefaultTableModel model = (DefaultTableModel) tblPersonnel.getModel();
         model.setRowCount(0);
         
-        // to clear the selected moust choice
+        // to clear the selected mouse choice
         tblPersonnel.getSelectionModel().setLeadSelectionIndex(-1);
         
         
@@ -200,7 +200,7 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
         }
         
         // redirect to view details
-        AdministerPersonJPanel mppd = new AdministerPersonJPanel(business,selectedPersonnel, CardSequencePanel);
+        AdministerPersonJPanel mppd = new AdministerPersonJPanel(business, currentAdmin, selectedPersonnel, CardSequencePanel);
         CardSequencePanel.add(mppd);
         ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
     }//GEN-LAST:event_NextActionPerformed

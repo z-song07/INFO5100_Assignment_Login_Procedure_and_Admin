@@ -46,4 +46,8 @@ public class StudentDirectory {
         studentlist.remove(sp);
     }
     
+    public ArrayList<StudentProfile> getStudentList() {
+        return studentlist;
+    }
+    
 }
