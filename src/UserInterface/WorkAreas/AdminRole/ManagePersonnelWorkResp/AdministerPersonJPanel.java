@@ -50,7 +50,7 @@ public class AdministerPersonJPanel extends javax.swing.JPanel {
         ltblTitle = new javax.swing.JLabel();
         btnBack = new javax.swing.JButton();
         lblName = new javax.swing.JLabel();
-        lblNUID = new javax.swing.JLabel();
+        lblID = new javax.swing.JLabel();
         lblAddress = new javax.swing.JLabel();
         btnUpdate = new javax.swing.JButton();
         fieldName = new javax.swing.JTextField();
@@ -81,10 +81,10 @@ public class AdministerPersonJPanel extends javax.swing.JPanel {
         add(lblName);
         lblName.setBounds(90, 90, 90, 16);
 
-        lblNUID.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblNUID.setText("NUID:");
-        add(lblNUID);
-        lblNUID.setBounds(80, 150, 100, 16);
+        lblID.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblID.setText("Person ID:");
+        add(lblID);
+        lblID.setBounds(80, 150, 100, 16);
 
         lblAddress.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblAddress.setText("Address:");
@@ -149,7 +149,7 @@ public class AdministerPersonJPanel extends javax.swing.JPanel {
         
         //update
         selectedPerson.setName(name);
-        selectedPerson.setPersonId(id);
+        //selectedPerson.setPersonId(id);
         selectedPerson.setAddress(address);
         selectedPerson.setPhone(phone);
         
@@ -169,7 +169,7 @@ public class AdministerPersonJPanel extends javax.swing.JPanel {
     private javax.swing.JTextField fieldName;
     private javax.swing.JTextField fieldPhone;
     private javax.swing.JLabel lblAddress;
-    private javax.swing.JLabel lblNUID;
+    private javax.swing.JLabel lblID;
     private javax.swing.JLabel lblName;
     private javax.swing.JLabel lblPhone;
     private javax.swing.JLabel ltblTitle;

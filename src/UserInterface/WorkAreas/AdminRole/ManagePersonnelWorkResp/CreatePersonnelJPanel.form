@@ -37,6 +37,7 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="145" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="1" attributes="0">
+                  <Component id="lblAssignRole" min="-2" max="-2" attributes="0"/>
                   <Component id="lblPhone" min="-2" max="-2" attributes="0"/>
                   <Component id="lblAddress" min="-2" max="-2" attributes="0"/>
                   <Component id="lblName" min="-2" max="-2" attributes="0"/>
@@ -46,6 +47,7 @@
                   <Component id="fieldPhone" pref="136" max="32767" attributes="0"/>
                   <Component id="fieldAddress" alignment="1" max="32767" attributes="0"/>
                   <Component id="fieldName" alignment="1" max="32767" attributes="0"/>
+                  <Component id="cbAssignRole" max="32767" attributes="0"/>
               </Group>
               <EmptySpace max="32767" attributes="0"/>
           </Group>
@@ -71,7 +73,12 @@
                   <Component id="lblPhone" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="fieldPhone" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace min="-2" pref="122" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="lblAssignRole" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="cbAssignRole" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace min="-2" pref="63" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="btnBack" min="-2" max="-2" attributes="0"/>
                   <Component id="btnAddPerson" min="-2" max="-2" attributes="0"/>
@@ -87,7 +94,7 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Arial" size="24" style="0"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Add Person Profile"/>
+        <Property name="text" type="java.lang.String" value="Add Person"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnBack">
@@ -126,6 +133,29 @@
     <Component class="javax.swing.JTextField" name="fieldAddress">
     </Component>
     <Component class="javax.swing.JTextField" name="fieldPhone">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblAssignRole">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Assign Role:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cbAssignRole">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="4">
+            <StringItem index="0" value="Item 1"/>
+            <StringItem index="1" value="Item 2"/>
+            <StringItem index="2" value="Item 3"/>
+            <StringItem index="3" value="Item 4"/>
+          </StringArray>
+        </Property>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cbAssignRoleActionPerformed"/>
+      </Events>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
     </Component>
   </SubComponents>
 </Form>

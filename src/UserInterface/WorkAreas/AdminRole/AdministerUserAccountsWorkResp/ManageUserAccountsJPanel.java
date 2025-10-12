@@ -8,6 +8,7 @@ package UserInterface.WorkAreas.AdminRole.AdministerUserAccountsWorkResp;
 import Business.Business;
 import Business.UserAccounts.UserAccount;
 import Business.UserAccounts.UserAccountDirectory;
+import java.awt.CardLayout;
 import javax.swing.JOptionPane;
 
 
@@ -26,10 +27,14 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
     JPanel CardSequencePanel;
     Business business;
     UserAccount selecteduseraccount;
+    UserAccount currentAdmin;
+    String currentAdminUserName;
 
 
-    public ManageUserAccountsJPanel(Business bz, JPanel jp) {
+    public ManageUserAccountsJPanel(Business bz, UserAccount currentUser, JPanel jp) {
         CardSequencePanel = jp;
+        currentAdmin = currentUser;
+        currentAdminUserName = currentUser.getUserLoginName();
         this.business = bz;
         initComponents();
         
@@ -48,11 +53,21 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
         
         //populate table
         for (UserAccount ua : uad.getUserAccountList()) {
+            
+                
             Object[] row = new Object[5];
             row[0] = ua;
-            row[1] = ua.getRole();
-            row[2] = ua.getLastActivityTime();
-            row[3] = ua.getLastUpdatedTime();
+            // check if the account is the current signed-in admin's account
+            // since username is unique, we use username to check
+            // and then display it next to the Role
+            row[1] = ua.getPerson().getName();
+            if(ua.getUserLoginName().equals(currentAdminUserName)) {
+                row[2] = ua.getRole() + " (ME)";
+            } else {
+                row[2] = ua.getRole();
+            }
+            row[3] = ua.getLastActivityTime();
+            row[4] = ua.getLastUpdatedTime();
 
             model.addRow(row);
         }
@@ -76,6 +91,7 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         UserAccountTable = new javax.swing.JTable();
         btnDelete = new javax.swing.JButton();
+        btnCreate = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(0, 153, 153));
         setLayout(null);
@@ -110,17 +126,17 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
 
         UserAccountTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "User Name", "Status", "Last Activity", "Last Updated"
+                "User Name", "Name", "Status", "Last Activity", "Last Updated"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -145,6 +161,15 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
         });
         add(btnDelete);
         btnDelete.setBounds(380, 300, 72, 23);
+
+        btnCreate.setText("Create");
+        btnCreate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCreateActionPerformed(evt);
+            }
+        });
+        add(btnCreate);
+        btnCreate.setBounds(260, 300, 75, 23);
     }// </editor-fold>//GEN-END:initComponents
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
@@ -192,6 +217,12 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
             return;
         }
         
+        // show warning if the current admin trying to delete their own account
+        if (selecteduseraccount.getUserLoginName().equals(currentAdmin.getUserLoginName())) {
+            JOptionPane.showMessageDialog(this, "You cannot delete your own account!", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
         // ask user to confirm to delete account
         int choice = JOptionPane.showConfirmDialog(this,"Do you want to delete this user account?", "Delete Account",JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
 
@@ -216,12 +247,20 @@ public class ManageUserAccountsJPanel extends javax.swing.JPanel {
         
     }//GEN-LAST:event_btnDeleteActionPerformed
 
+    private void btnCreateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateActionPerformed
+        CreateUserAccountJPanel createUserPanel = new CreateUserAccountJPanel();
+        CardSequencePanel.add("CreateUserAccountJPanel", createUserPanel);
+        CardLayout layout = (CardLayout) CardSequencePanel.getLayout();
+        layout.next(CardSequencePanel);
+    }//GEN-LAST:event_btnCreateActionPerformed
+
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Back;
     private javax.swing.JButton Next;
     private javax.swing.JTable UserAccountTable;
+    private javax.swing.JButton btnCreate;
     private javax.swing.JButton btnDelete;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblTable;

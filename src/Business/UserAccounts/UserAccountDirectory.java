@@ -25,11 +25,29 @@ public class UserAccountDirectory {
 
     public UserAccount newUserAccount(Profile p, String un, String pw) {
 
+        if (findUserAccountByName(un) != null) {
+            System.out.println("ERROR: Cannot create account with duplicate username: " + un);
+            return null;
+        }
         UserAccount ua = new UserAccount (p,  un,  pw);
+        
+        // link to the profile
+        p.setUserAccountLinked(ua);
+        
         useraccountlist.add(ua);
         return ua;
     }
 
+    public UserAccount findUserAccountByName (String un) {
+    
+        for (UserAccount ua: useraccountlist) {
+            if(ua.getUserLoginName().equalsIgnoreCase(un)) {
+                return ua;
+            }
+        }
+        return null;
+    }
+    
     public UserAccount findUserAccount(String id) {
 
         for (UserAccount ua : useraccountlist) {
@@ -40,6 +58,7 @@ public class UserAccountDirectory {
         }
             return null; //not found after going through the whole list
          }
+    
      public UserAccount AuthenticateUser(String un, String pw) {
 
         for (UserAccount ua : useraccountlist) {

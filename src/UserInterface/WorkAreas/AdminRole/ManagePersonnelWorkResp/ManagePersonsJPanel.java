@@ -8,6 +8,14 @@ package UserInterface.WorkAreas.AdminRole.ManagePersonnelWorkResp;
 import Business.Business;
 import Business.Person.Person;
 import Business.Person.PersonDirectory;
+import Business.Profiles.EmployeeDirectory;
+import Business.Profiles.EmployeeProfile;
+import Business.Profiles.FacultyDirectory;
+import Business.Profiles.FacultyProfile;
+import Business.Profiles.Profile;
+import Business.Profiles.StudentDirectory;
+import Business.Profiles.StudentProfile;
+import Business.UserAccounts.UserAccount;
 import java.awt.CardLayout;
 import javax.swing.JOptionPane;
 
@@ -27,11 +35,13 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
     JPanel CardSequencePanel;
     Business business;
     Person selectedPersonnel;
+    UserAccount currentAdmin;
 
 
-    public ManagePersonsJPanel(Business bz, JPanel jp) {
+    public ManagePersonsJPanel(Business bz, UserAccount currentUser, JPanel jp) {
         CardSequencePanel = jp;
         this.business = bz;
+        currentAdmin = currentUser;
         initComponents();
 
         refreshTable();
@@ -44,13 +54,36 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
         DefaultTableModel model = (DefaultTableModel) tblPersonnel.getModel();
         model.setRowCount(0);
         
+        // to clear the selected moust choice
+        tblPersonnel.getSelectionModel().setLeadSelectionIndex(-1);
+        
+        
         // get the list of personnel in this business
         PersonDirectory pd = business.getPersonDirectory();
         for (Person p: pd.getPersonDirectory()) {
-            Object[] row = new Object[3];
-            row[0] = p.getName();
-            row[1] = p.getAddress();
-            row[2] = p;
+            Object[] row = new Object[4];
+            row[0] = p;
+            row[1] = p.getName();
+            
+            // check if there is an associated profile
+            if (p.getProfile() == null){
+                row[2] = "Not Assigned";
+            } else {
+                row[2] = p.getProfile().getRole();
+            }
+            
+            // check if there is an associated account
+            if (p.getProfile() == null || p.getProfile().getUserAccountLinked() == null){
+                row[3] = "No Account";
+            } else {
+                // check if the account is the loggged in user
+                String currentUserName = p.getProfile().getUserAccountLinked().getUserLoginName();
+                if (currentUserName.equals(currentAdmin.getUserLoginName())) {
+                    row[3] = currentUserName + " (ME)";
+                } else {
+                    row[3] = currentUserName;
+                }
+            }
             
             model.addRow(row);
     }
@@ -105,15 +138,23 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
 
         tblPersonnel.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "Name", "Role", "NUID"
+                "Person ID", "Name", "Role", "User Account"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         tblPersonnel.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 tblPersonnelMousePressed(evt);
@@ -173,7 +214,7 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
             return;
         }
         
-        selectedPersonnel = (Person) tblPersonnel.getValueAt(selectedRow, 2);
+        selectedPersonnel = (Person) tblPersonnel.getValueAt(selectedRow, 0);
         
     }//GEN-LAST:event_tblPersonnelMousePressed
 
@@ -184,6 +225,20 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
             return;
         }
         
+        
+        // Get the selected's person's Profile and selected person's account
+        Profile selectedProfile = selectedPersonnel.getProfile();
+        UserAccount selectedAccount = null;
+        if (selectedProfile != null) {
+            selectedAccount = selectedProfile.getUserAccountLinked();
+        }
+       
+        // check if the selected person to delete is the logged in admin
+        if (selectedAccount != null && selectedAccount.getUserLoginName().equals(currentAdmin.getUserLoginName())) {
+            JOptionPane.showMessageDialog(this, "You cannot delete yourself from the Personnel List!", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
         int choice = JOptionPane.showConfirmDialog(this, "Do you want to delete this personnel?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
         
         if (choice == JOptionPane.NO_OPTION) {
@@ -191,8 +246,20 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
         }
         
         if (choice == JOptionPane.YES_OPTION) {
+            // delete person
             PersonDirectory pd= business.getPersonDirectory();
             pd.deletePerson(selectedPersonnel);
+            
+            // delete profile
+            if (selectedProfile != null) {
+                deleteProfile(selectedProfile);
+            }
+            
+            // delete account
+            if (selectedAccount != null) {
+                business.getUserAccountDirectory().deleteUserAccount(selectedAccount);
+            }
+            
             selectedPersonnel = null;
             refreshTable();
             
@@ -203,6 +270,20 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btnDeleteActionPerformed
 
+    private void deleteProfile(Profile selectedProfile) {
+        String role = selectedProfile.getRole();
+        if (role == "Admin") {
+            EmployeeDirectory ed = business.getEmployeeDirectory();
+            ed.removeEmployee((EmployeeProfile) selectedProfile);
+        } else if (role == "Faculty") {
+            FacultyDirectory fd = business.getFacultyDirectory();
+            fd.removeFaculty((FacultyProfile) selectedProfile);
+        } else if (role == "Student") {
+            StudentDirectory sd = business.getStudentDirectory();
+            sd.removeStudent((StudentProfile) selectedProfile);
+        }
+    }
+    
     private void btnAddPersonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddPersonActionPerformed
             // redirect to create person jpanel
         CreatePersonnelJPanel newPersonPanel = new CreatePersonnelJPanel(business, CardSequencePanel);
@@ -221,6 +302,7 @@ public class ManagePersonsJPanel extends javax.swing.JPanel {
     private javax.swing.JLabel lblTitle;
     private javax.swing.JTable tblPersonnel;
     // End of variables declaration//GEN-END:variables
+
 
 
 }

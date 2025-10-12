@@ -5,29 +5,33 @@
  */
 package Business.Person;
 
+import Business.Profiles.Profile;
+
 /**
  *
  * @author kal bugrara
  */
 public class Person {
 
-    String id;
+    private static int counter = 0;
     String name;
-
+    String id;
     String address;
     String phone;
 
+    
     public Person(String name) {
         this.name = name;
-        id = NUID.generateId();
+        id = Person.getNextPersonId();
     }
 
     public String getPersonId() {
         return id;
     }
     
-    public void setPersonId(String id) {
-        this.id = id;
+    private static String getNextPersonId() {
+        counter++;
+        return counter + "";
     }
     
     public String getName() {
@@ -45,6 +49,15 @@ public class Person {
     public void setAddress(String address) {
         this.address = address;
     }
+    
+    public Profile getProfile() {
+        return profile;
+    }
+
+    public void setProfile(Profile profile) {
+        this.profile = profile;
+    }
+    Profile profile;
 
     public String getPhone() {
         return phone;

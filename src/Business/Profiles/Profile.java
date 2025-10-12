@@ -6,6 +6,7 @@
 package Business.Profiles;
 
 import Business.Person.Person;
+import Business.UserAccounts.UserAccount;
 
 /**
  *
@@ -13,9 +14,13 @@ import Business.Person.Person;
  */
 public abstract class Profile {
     Person person;
+    UserAccount userAccountLinked;
+    
      public Profile(Person p){
         person = p;
         
+        // establish a two way link with the person
+        p.setProfile(this);
     }
     
     public abstract String getRole();
@@ -23,7 +28,14 @@ public abstract class Profile {
     public Person getPerson(){
         return person;
     }
-     
+    
+    public void setUserAccountLinked(UserAccount ua) {
+        this.userAccountLinked =ua;
+    }
+    
+    public UserAccount getUserAccountLinked() {
+        return userAccountLinked;
+    }
 
     public boolean isMatch(String id) {
         if (person.getPersonId().equals(id)) {

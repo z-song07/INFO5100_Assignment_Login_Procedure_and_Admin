@@ -5,6 +5,7 @@
  */
 package Business.UserAccounts;
 
+import Business.Person.Person;
 import Business.Profiles.Profile;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -33,6 +34,10 @@ public class UserAccount {
 
     public String getPersonId(){
         return profile.getPerson().getPersonId();
+    }
+    
+    public Person getPerson() {
+        return profile.getPerson();
     }
     
     public String getUserLoginName(){
@@ -64,6 +69,9 @@ public class UserAccount {
         
     public Profile getAssociatedPersonProfile(){
         return profile;
+    }
+    public void setProfile(Profile p) {
+        profile = p;
     }
     
     public void setLastActivityTime() {

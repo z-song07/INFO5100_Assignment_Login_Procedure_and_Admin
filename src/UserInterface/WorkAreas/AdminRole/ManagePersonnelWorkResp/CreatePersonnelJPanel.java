@@ -6,8 +6,13 @@ package UserInterface.WorkAreas.AdminRole.ManagePersonnelWorkResp;
 
 import Business.Business;
 import Business.Person.Person;
+import Business.Profiles.EmployeeProfile;
+import Business.Profiles.FacultyProfile;
+import Business.Profiles.Profile;
+import Business.Profiles.StudentProfile;
 import java.awt.CardLayout;
 import java.awt.Component;
+import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
@@ -22,11 +27,14 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
      */
     Business business;
     JPanel CardSequencePanel;
+    String selectedRole = null;
     
     public CreatePersonnelJPanel(Business b, JPanel jp) {
         initComponents();
         business = b;
         CardSequencePanel = jp;
+        
+        populateRoleComboBox();
     }
 
     /**
@@ -47,11 +55,13 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
         fieldName = new javax.swing.JTextField();
         fieldAddress = new javax.swing.JTextField();
         fieldPhone = new javax.swing.JTextField();
+        lblAssignRole = new javax.swing.JLabel();
+        cbAssignRole = new javax.swing.JComboBox<>();
 
         setBackground(new java.awt.Color(153, 204, 255));
 
         ltblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
-        ltblTitle.setText("Add Person Profile");
+        ltblTitle.setText("Add Person");
 
         btnBack.setText("<< Back");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -73,6 +83,15 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
 
         lblPhone.setText("Phone:");
 
+        lblAssignRole.setText("Assign Role:");
+
+        cbAssignRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cbAssignRole.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cbAssignRoleActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -90,6 +109,7 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(145, 145, 145)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblAssignRole)
                     .addComponent(lblPhone)
                     .addComponent(lblAddress)
                     .addComponent(lblName))
@@ -97,7 +117,8 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addComponent(fieldPhone, javax.swing.GroupLayout.DEFAULT_SIZE, 136, Short.MAX_VALUE)
                     .addComponent(fieldAddress)
-                    .addComponent(fieldName))
+                    .addComponent(fieldName)
+                    .addComponent(cbAssignRole, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -117,7 +138,11 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblPhone)
                     .addComponent(fieldPhone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(122, 122, 122)
+                .addGap(37, 37, 37)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblAssignRole)
+                    .addComponent(cbAssignRole, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(63, 63, 63)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnBack)
                     .addComponent(btnAddPerson))
@@ -125,6 +150,17 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void populateRoleComboBox() {
+        cbAssignRole.removeAllItems();
+        cbAssignRole.addItem("Admin");
+        cbAssignRole.addItem("Faculty");
+        cbAssignRole.addItem("Student");
+        cbAssignRole.addItem("Create Person Only");
+        
+        cbAssignRole.setSelectedIndex(-1);
+    }
+        
+        
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         // refresh the ManagePersonsJPanel
         CardSequencePanel.remove(this);
@@ -136,12 +172,16 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
         layout.previous(CardSequencePanel);
     }//GEN-LAST:event_btnBackActionPerformed
 
+    
     private void btnAddPersonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddPersonActionPerformed
         // get updated data
         String name = fieldName.getText();
         String address = fieldAddress.getText();
         String phone = fieldPhone.getText();
-
+        selectedRole = (String)cbAssignRole.getSelectedItem();
+        
+        
+        // check if the name is blank
         if (name.isBlank()) {
             JOptionPane.showMessageDialog(this, "The field Name is mandatory.", "Warning", JOptionPane.WARNING_MESSAGE);
             return;
@@ -156,11 +196,22 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
                 return;
             }
         }
+        
+        // check if a role is selected
+        if (selectedRole == null) {
+            JOptionPane.showMessageDialog(this, "Please select a Role from the list.", "Warning", JOptionPane.WARNING_MESSAGE);
+                return;
+        }
+        
+        
 
         // add person
         Person newPerson = business.getPersonDirectory().newPerson(name);
         newPerson.setAddress(address);
         newPerson.setPhone(phone);
+        
+        // create profile based on the choice
+        handlingProfile(selectedRole, newPerson);
 
         // add success message
         JOptionPane.showMessageDialog(this, "Personnel successfully added.", "Information", JOptionPane.INFORMATION_MESSAGE);
@@ -169,18 +220,48 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
         fieldName.setText("");
         fieldAddress.setText("");
         fieldPhone.setText("");
+        cbAssignRole.setSelectedIndex(-1);
+        selectedRole = null;
     }//GEN-LAST:event_btnAddPersonActionPerformed
+
+    private void cbAssignRoleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbAssignRoleActionPerformed
+        
+    }//GEN-LAST:event_cbAssignRoleActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddPerson;
     private javax.swing.JButton btnBack;
+    private javax.swing.JComboBox<String> cbAssignRole;
     private javax.swing.JTextField fieldAddress;
     private javax.swing.JTextField fieldName;
     private javax.swing.JTextField fieldPhone;
     private javax.swing.JLabel lblAddress;
+    private javax.swing.JLabel lblAssignRole;
     private javax.swing.JLabel lblName;
     private javax.swing.JLabel lblPhone;
     private javax.swing.JLabel ltblTitle;
     // End of variables declaration//GEN-END:variables
+
+    private void handlingProfile(String role, Person p) {
+        
+        // create an admin profile
+        if (role.equals("Admin")) {
+            business.getEmployeeDirectory().newEmployeeProfile(p);
+        }
+        
+        // create a faculty profile
+        else if (role.equals("Faculty")) {
+            business.getFacultyDirectory().newFacultyProfile(p);
+        }
+        
+        // create a student profile
+        else if (role.equals("Student")) {
+            business.getStudentDirectory().newStudentProfile(p);
+        }
+        
+        // don't create profile if Create Person Only is chosen
+    }
+
+
 }
