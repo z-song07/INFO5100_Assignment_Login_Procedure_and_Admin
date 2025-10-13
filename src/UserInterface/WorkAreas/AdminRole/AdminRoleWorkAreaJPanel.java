@@ -57,6 +57,7 @@ public class AdminRoleWorkAreaJPanel extends javax.swing.JPanel {
         btnManageStudents = new javax.swing.JButton();
         btnManageFaculty = new javax.swing.JButton();
 
+        setBackground(new java.awt.Color(0, 153, 153));
         setForeground(new java.awt.Color(51, 51, 51));
 
         btnUserAccounts.setBackground(new java.awt.Color(102, 153, 255));

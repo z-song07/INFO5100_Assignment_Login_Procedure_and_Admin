@@ -219,7 +219,7 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
             return;
         }
         
-        // record the current login user
+        // record the current login user and record the login time
         useraccount.setLastActivityTime();
         setCurrentLoginUser(useraccount);
         
@@ -252,7 +252,8 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
         }
 
      if (profile instanceof FacultyProfile) {
-            facultyworkarea = new FacultyWorkAreaJPanel(business, CardSequencePanel);
+            FacultyProfile fp = (FacultyProfile) profile;
+            facultyworkarea = new FacultyWorkAreaJPanel(business, fp, CardSequencePanel);
             CardSequencePanel.removeAll();
             CardSequencePanel.add("faculty", facultyworkarea);
             ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);

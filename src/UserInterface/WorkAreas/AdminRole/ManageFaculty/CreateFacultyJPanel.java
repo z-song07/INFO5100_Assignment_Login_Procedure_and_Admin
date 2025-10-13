@@ -45,6 +45,10 @@ public class CreateFacultyJPanel extends javax.swing.JPanel {
         fieldDepartment = new javax.swing.JTextField();
         btnBack = new javax.swing.JButton();
         btnCreate = new javax.swing.JButton();
+        lblOffice = new javax.swing.JLabel();
+        fieldOffice = new javax.swing.JTextField();
+
+        setBackground(new java.awt.Color(0, 153, 153));
 
         lblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lblTitle.setText("Create Faculty");
@@ -69,6 +73,8 @@ public class CreateFacultyJPanel extends javax.swing.JPanel {
             }
         });
 
+        lblOffice.setText("Office");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -79,18 +85,20 @@ public class CreateFacultyJPanel extends javax.swing.JPanel {
                         .addGap(143, 143, 143)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(lblName, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblDepartment, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblDepartment, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblOffice))
                         .addGap(38, 38, 38)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(fieldName)
-                            .addComponent(fieldDepartment, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)))
+                            .addComponent(fieldDepartment, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
+                            .addComponent(fieldOffice)))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(43, 43, 43)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnBack)))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(276, 276, 276)
+                        .addGap(284, 284, 284)
                         .addComponent(btnCreate)))
                 .addContainerGap(80, Short.MAX_VALUE))
         );
@@ -107,9 +115,13 @@ public class CreateFacultyJPanel extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblDepartment)
                     .addComponent(fieldDepartment, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(63, 63, 63)
+                .addGap(37, 37, 37)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblOffice)
+                    .addComponent(fieldOffice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 70, Short.MAX_VALUE)
                 .addComponent(btnCreate)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 91, Short.MAX_VALUE)
+                .addGap(25, 25, 25)
                 .addComponent(btnBack)
                 .addGap(86, 86, 86))
         );
@@ -118,9 +130,11 @@ public class CreateFacultyJPanel extends javax.swing.JPanel {
     private void btnCreateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateActionPerformed
         String name = fieldName.getText();
         String Department = fieldDepartment.getText();
+        String office = fieldOffice.getText();
         
-        if (name.isBlank()) {
-            JOptionPane.showMessageDialog(this, "Name is mandatory.", "Warning", JOptionPane.WARNING_MESSAGE);
+        // all mandatory
+        if (name.isBlank() || Department.isBlank() || office.isBlank()) {
+            JOptionPane.showMessageDialog(this, "All fields are mandatory.", "Warning", JOptionPane.WARNING_MESSAGE);
             return;
         }
         
@@ -129,20 +143,16 @@ public class CreateFacultyJPanel extends javax.swing.JPanel {
         
         // create the new Faculty profile
         FacultyProfile newFaculty = business.getFacultyDirectory().newFacultyProfile(newPerson);
-        
-        // Department is not mandatory, but if it is blank, we need to unassign an Department
-        if (Department.isBlank()) {
-            newFaculty.setDepartment(null);
-        } else {
-            newFaculty.setDepartment(Department);
-        }
-        
+        newFaculty.setDepartment(Department);
+        newFaculty.setOffice(office);
+
         // add success message
         JOptionPane.showMessageDialog(this, "Faculty successfully added.", "Information", JOptionPane.INFORMATION_MESSAGE);
  
         // clear fields
         fieldName.setText("");
         fieldDepartment.setText("");
+        fieldOffice.setText("");
     }//GEN-LAST:event_btnCreateActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
@@ -161,8 +171,10 @@ public class CreateFacultyJPanel extends javax.swing.JPanel {
     private javax.swing.JButton btnCreate;
     private javax.swing.JTextField fieldDepartment;
     private javax.swing.JTextField fieldName;
+    private javax.swing.JTextField fieldOffice;
     private javax.swing.JLabel lblDepartment;
     private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblOffice;
     private javax.swing.JLabel lblTitle;
     // End of variables declaration//GEN-END:variables
 }

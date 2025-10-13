@@ -181,20 +181,18 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
         selectedRole = (String)cbAssignRole.getSelectedItem();
         
         
-        // check if the name is filled.
-        if (name.isBlank()) {
-            JOptionPane.showMessageDialog(this, "The field Name is mandatory.", "Warning", JOptionPane.WARNING_MESSAGE);
+        // check if all fields are filled.
+        if (name.isBlank() || address.isBlank() ||phone.isBlank()) {
+            JOptionPane.showMessageDialog(this, "All fields are mandatory.", "Warning", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         // check phone number if it is filled.
-        if (!phone.isBlank()) {
-            try {
-                Integer.parseInt(phone);
-            } catch (Exception e) {
-                JOptionPane.showMessageDialog(this, "Please enter all numbers for phone number.", "Warning", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
+        try {
+            Integer.parseInt(phone);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Please enter all numbers for phone number.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
         }
         
         // check if a role is selected

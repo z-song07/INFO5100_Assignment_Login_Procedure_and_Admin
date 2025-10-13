@@ -52,6 +52,8 @@ public class ManageStudentJPanel extends javax.swing.JPanel {
         btnDelete = new javax.swing.JButton();
         btnAddStudent = new javax.swing.JButton();
 
+        setBackground(new java.awt.Color(0, 204, 204));
+
         btnBack.setText("<< Back");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

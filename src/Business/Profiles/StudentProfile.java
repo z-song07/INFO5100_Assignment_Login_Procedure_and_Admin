@@ -15,6 +15,7 @@ public class StudentProfile extends Profile {
 
     Person person;
     String NUID = null;
+    String major;
 //    Transcript transcript;
     //   EmploymentHistroy employmenthistory;
 
@@ -31,6 +32,14 @@ public class StudentProfile extends Profile {
     
     public String getNUID() {
         return NUID;
+    }
+    
+    public String getMajor() {
+        return major;
+    }
+
+    public void setMajor(String major) {
+        this.major = major;
     }
 
     @Override

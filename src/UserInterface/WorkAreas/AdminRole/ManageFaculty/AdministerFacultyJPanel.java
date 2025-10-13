@@ -71,6 +71,8 @@ public class AdministerFacultyJPanel extends javax.swing.JPanel {
         fieldDepartment = new javax.swing.JTextField();
         lblNote = new javax.swing.JLabel();
 
+        setBackground(new java.awt.Color(0, 153, 153));
+
         lblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lblTitle.setText("Manage Faculty Profile");
 

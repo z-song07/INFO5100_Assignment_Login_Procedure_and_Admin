@@ -131,7 +131,7 @@ public class AdminUserAccount extends javax.swing.JPanel {
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
-        // TODO add your handling code here:
+        // validate and update password
         String newPassword = fieldPassword.getText();
         
         if(newPassword.isBlank() | newPassword.length() < 4) {
@@ -139,6 +139,9 @@ public class AdminUserAccount extends javax.swing.JPanel {
             return;
         }
         selecteduseraccount.setPassword(newPassword);
+        
+        // record update time
+        selecteduseraccount.setLastUpdatedTime();
         
         JOptionPane.showMessageDialog(this, "Account successfully updated.", "Information", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_btnUpdateActionPerformed

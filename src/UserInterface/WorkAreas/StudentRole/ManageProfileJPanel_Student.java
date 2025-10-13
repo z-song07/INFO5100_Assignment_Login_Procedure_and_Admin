@@ -206,6 +206,10 @@ public class ManageProfileJPanel_Student extends javax.swing.JPanel {
         // set to new values
         student.getPerson().setPhone(phone);
         student.getPerson().setAddress(address);
+        
+        // record update time
+        student.getUserAccountLinked().setLastUpdatedTime();
+
 
         // add success message
         JOptionPane.showMessageDialog(this, "Your updated information is successfully added.", "Information", JOptionPane.INFORMATION_MESSAGE);

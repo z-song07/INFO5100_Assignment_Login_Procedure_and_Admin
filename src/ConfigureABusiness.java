@@ -47,6 +47,7 @@ class ConfigureABusiness {
 // Create Student        
         StudentDirectory studentdirectory = business.getStudentDirectory();
         StudentProfile studentprofile0 = studentdirectory.newStudentProfile(person003);
+        studentprofile0.setNUID("1234"); // set NUID
 // Create faculty
         FacultyDirectory facultydirectory = business.getFacultyDirectory();
         FacultyProfile facultyProfile0 = facultydirectory.newFacultyProfile(person005);

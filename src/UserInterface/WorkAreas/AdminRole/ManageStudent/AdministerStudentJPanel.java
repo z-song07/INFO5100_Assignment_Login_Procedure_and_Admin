@@ -71,6 +71,8 @@ public class AdministerStudentJPanel extends javax.swing.JPanel {
         fieldNUID = new javax.swing.JTextField();
         lblNote = new javax.swing.JLabel();
 
+        setBackground(new java.awt.Color(0, 204, 204));
+
         lblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lblTitle.setText("Manage Student Profile");
 

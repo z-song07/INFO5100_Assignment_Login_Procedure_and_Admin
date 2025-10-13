@@ -236,6 +236,9 @@ public class ManageProfileJPanel extends javax.swing.JPanel {
         currentProfile.setTitle(title);
         currentProfile.setOfficeUnit(officeUnit);
         currentProfile.setYearsAsEmployee(years);
+        
+        //record updated time
+        currentAccount.setLastUpdatedTime();
 
         // add success message
         JOptionPane.showMessageDialog(this, "Your updated information is successfully added.", "Information", JOptionPane.INFORMATION_MESSAGE);
