@@ -167,6 +167,7 @@ public class CreateStudentJPanel extends javax.swing.JPanel {
         // clear fields
         fieldName.setText("");
         fieldNUID.setText("");
+        fieldMajor.setText("");
     }//GEN-LAST:event_btnCreateActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
