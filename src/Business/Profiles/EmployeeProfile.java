@@ -13,12 +13,36 @@ import Business.Person.Person;
  */
 public class EmployeeProfile extends Profile {
 
-
-
+    String title;
+    String officeUnit;
+    int yearsAsEmployee;
+    
     public EmployeeProfile(Person p) {
-
         super(p); 
+    }
+    
+    public String getTitle() {
+        return title;
+    }
 
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getOfficeUnit() {
+        return officeUnit;
+    }
+
+    public void setOfficeUnit(String officeUnit) {
+        this.officeUnit = officeUnit;
+    }
+    
+    public int getYearsAsEmployee() {
+        return yearsAsEmployee;
+    }
+
+    public void setYearsAsEmployee(int yearsAsEmployee) {
+        this.yearsAsEmployee = yearsAsEmployee;
     }
     @Override
     public String getRole(){

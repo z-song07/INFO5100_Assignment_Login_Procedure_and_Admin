@@ -181,7 +181,7 @@ public class CreatePersonnelJPanel extends javax.swing.JPanel {
         selectedRole = (String)cbAssignRole.getSelectedItem();
         
         
-        // check if the name is blank
+        // check if the name is filled.
         if (name.isBlank()) {
             JOptionPane.showMessageDialog(this, "The field Name is mandatory.", "Warning", JOptionPane.WARNING_MESSAGE);
             return;

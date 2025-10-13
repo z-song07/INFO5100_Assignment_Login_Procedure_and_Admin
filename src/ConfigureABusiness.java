@@ -10,6 +10,8 @@ import Business.Person.Person;
 import Business.Person.PersonDirectory;
 import Business.Profiles.EmployeeDirectory;
 import Business.Profiles.EmployeeProfile;
+import Business.Profiles.FacultyDirectory;
+import Business.Profiles.FacultyProfile;
 import Business.Profiles.StudentDirectory;
 import Business.Profiles.StudentProfile;
 
@@ -37,23 +39,25 @@ class ConfigureABusiness {
         Person person006 = persondirectory.newPerson("Anna Shnider");
         Person person007 = persondirectory.newPerson("Laura Brown");
         Person person008 = persondirectory.newPerson("Jack While");
-        Person person009 = persondirectory.newPerson("Fidelity"); //we use this as customer
+        Person person009 = persondirectory.newPerson("Fidelity"); 
 
 // Create Admins to manage the business
         EmployeeDirectory employeedirectory = business.getEmployeeDirectory();
         EmployeeProfile employeeprofile0 = employeedirectory.newEmployeeProfile(person001);
-        
+// Create Student        
         StudentDirectory studentdirectory = business.getStudentDirectory();
         StudentProfile studentprofile0 = studentdirectory.newStudentProfile(person003);
+// Create faculty
+        FacultyDirectory facultydirectory = business.getFacultyDirectory();
+        FacultyProfile facultyProfile0 = facultydirectory.newFacultyProfile(person005);
         
-
 
    
 // Create User accounts that link to specific profiles
         UserAccountDirectory uadirectory = business.getUserAccountDirectory();
-        UserAccount ua3 = uadirectory.newUserAccount(employeeprofile0, "admin", "****"); /// order products for one of the customers and performed by a sales person
-        UserAccount ua4 = uadirectory.newUserAccount(studentprofile0, "adam", "****"); /// order products for one of the customers and performed by a sales person
-
+        UserAccount ua3 = uadirectory.newUserAccount(employeeprofile0, "admin", "****"); /// admin account
+        UserAccount ua4 = uadirectory.newUserAccount(studentprofile0, "adam", "****"); /// student account
+        UserAccount ua5 = uadirectory.newUserAccount(facultyProfile0, "prof", "****"); /// faculty account
         return business;
 
     }

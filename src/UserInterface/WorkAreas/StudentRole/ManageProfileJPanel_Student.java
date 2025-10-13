@@ -2,31 +2,58 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package UserInterface.WorkAreas.Common;
+package UserInterface.WorkAreas.StudentRole;
 
 import Business.Business;
+import Business.Profiles.EmployeeProfile;
+import Business.Profiles.StudentProfile;
 import Business.UserAccounts.UserAccount;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 /**
  *
  * @author csong
  */
-public class ManageProfileJPanel extends javax.swing.JPanel {
+public class ManageProfileJPanel_Student extends javax.swing.JPanel {
 
     /**
      * Creates new form UserProfileJPanel
      */
     JPanel CardSequencePanel;
     Business business;
-    UserAccount currentAccount;
+    StudentProfile student;
     
-    public ManageProfileJPanel(Business b, UserAccount account, JPanel cjp) {
+    public ManageProfileJPanel_Student(Business b, StudentProfile s, JPanel cjp) {
         initComponents();
         
         CardSequencePanel = cjp;
         business = b;
-        currentAccount = account;
+        student = s;
+        
+        // get profile's information
+        String name = student.getPerson().getName();
+        String id = student.getPerson().getPersonId();
+        String phone = student.getPerson().getPhone();
+        String address = student.getPerson().getAddress();
+        String nuid = student.getNUID();
+        
+        // check if NUID is available
+        if(nuid == null) {
+            nuid = "Not Assigned";
+        }
+        
+        // set the field
+        fieldName.setText(name);
+        fieldID.setText(id);
+        fieldPhone.setText(phone);
+        fieldAddress.setText(address);
+        fieldNUID.setText(nuid);
+        
+        fieldName.setEditable(false);
+        fieldID.setEditable(false);
+        fieldNUID.setEditable(false);
+        
     }
 
     /**
@@ -41,15 +68,16 @@ public class ManageProfileJPanel extends javax.swing.JPanel {
         fieldName = new javax.swing.JTextField();
         lblTitle = new javax.swing.JLabel();
         lblName = new javax.swing.JLabel();
-        lblPosition = new javax.swing.JLabel();
-        fieldPosition = new javax.swing.JTextField();
-        lblNUID = new javax.swing.JLabel();
+        lblP = new javax.swing.JLabel();
+        fieldID = new javax.swing.JTextField();
+        lbPhone = new javax.swing.JLabel();
         lblAddress = new javax.swing.JLabel();
-        fieldNUID = new javax.swing.JTextField();
-        fieldAddress = new javax.swing.JTextField();
-        lblPhone = new javax.swing.JLabel();
         fieldPhone = new javax.swing.JTextField();
+        fieldAddress = new javax.swing.JTextField();
+        lblNUID = new javax.swing.JLabel();
+        fieldNUID = new javax.swing.JTextField();
         Back = new javax.swing.JButton();
+        btnUpdate = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(204, 255, 255));
 
@@ -58,18 +86,25 @@ public class ManageProfileJPanel extends javax.swing.JPanel {
 
         lblName.setText("Name:");
 
-        lblPosition.setText("Position:");
+        lblP.setText("Person ID:");
 
-        lblNUID.setText("NUID:");
+        lbPhone.setText("Phone:");
 
         lblAddress.setText("Address:");
 
-        lblPhone.setText("Phone:");
+        lblNUID.setText("NUID:");
 
         Back.setText("<< Back");
         Back.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BackActionPerformed(evt);
+            }
+        });
+
+        btnUpdate.setText("Updated");
+        btnUpdate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnUpdateActionPerformed(evt);
             }
         });
 
@@ -83,26 +118,28 @@ public class ManageProfileJPanel extends javax.swing.JPanel {
                         .addGap(190, 190, 190)
                         .addComponent(lblTitle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(82, 82, 82)
+                        .addGap(197, 197, 197)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblName, javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(lblNUID, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(lblPosition, javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(lblAddress, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(lblPhone, javax.swing.GroupLayout.Alignment.TRAILING))
+                            .addComponent(lbPhone, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblP, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblName, javax.swing.GroupLayout.Alignment.TRAILING))
                         .addGap(40, 40, 40)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(fieldName, javax.swing.GroupLayout.DEFAULT_SIZE, 93, Short.MAX_VALUE)
-                            .addComponent(fieldPosition)
+                            .addComponent(fieldAddress, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE)
                             .addComponent(fieldNUID)
-                            .addComponent(fieldAddress)
-                            .addComponent(fieldPhone))
+                            .addComponent(fieldPhone)
+                            .addComponent(fieldID)
+                            .addComponent(fieldName))
                         .addGap(0, 0, Short.MAX_VALUE)))
-                .addGap(189, 189, 189))
+                .addContainerGap(157, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(29, 29, 29)
                 .addComponent(Back)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnUpdate)
+                .addGap(39, 39, 39))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -115,22 +152,24 @@ public class ManageProfileJPanel extends javax.swing.JPanel {
                     .addComponent(lblName))
                 .addGap(30, 30, 30)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblPosition)
-                    .addComponent(fieldPosition, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblP)
+                    .addComponent(fieldID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblNUID)
-                    .addComponent(fieldNUID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lbPhone)
+                    .addComponent(fieldPhone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblAddress)
                     .addComponent(fieldAddress, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblPhone)
-                    .addComponent(fieldPhone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 135, Short.MAX_VALUE)
-                .addComponent(Back)
+                    .addComponent(lblNUID)
+                    .addComponent(fieldNUID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(50, 50, 50)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Back)
+                    .addComponent(btnUpdate))
                 .addGap(68, 68, 68))
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -141,19 +180,52 @@ public class ManageProfileJPanel extends javax.swing.JPanel {
         ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
     }//GEN-LAST:event_BackActionPerformed
 
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+
+        String phone = fieldPhone.getText();
+        String address = fieldAddress.getText();
+
+        
+        // validate if the name is not blank
+        if (address.isBlank() || phone.isBlank()) {
+            JOptionPane.showMessageDialog(this, "All fields are mandatory.", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        // check phone number can be converted to integer
+        if (!phone.isBlank()) {
+            try {
+                Integer.parseInt(phone);
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "Please enter all numbers for phone number.", "Warning", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        }
+
+        
+        // set to new values
+        student.getPerson().setPhone(phone);
+        student.getPerson().setAddress(address);
+
+        // add success message
+        JOptionPane.showMessageDialog(this, "Your updated information is successfully added.", "Information", JOptionPane.INFORMATION_MESSAGE);
+
+    }//GEN-LAST:event_btnUpdateActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Back;
+    private javax.swing.JButton btnUpdate;
     private javax.swing.JTextField fieldAddress;
+    private javax.swing.JTextField fieldID;
     private javax.swing.JTextField fieldNUID;
     private javax.swing.JTextField fieldName;
     private javax.swing.JTextField fieldPhone;
-    private javax.swing.JTextField fieldPosition;
+    private javax.swing.JLabel lbPhone;
     private javax.swing.JLabel lblAddress;
     private javax.swing.JLabel lblNUID;
     private javax.swing.JLabel lblName;
-    private javax.swing.JLabel lblPhone;
-    private javax.swing.JLabel lblPosition;
+    private javax.swing.JLabel lblP;
     private javax.swing.JLabel lblTitle;
     // End of variables declaration//GEN-END:variables
 }

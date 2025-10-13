@@ -28,31 +28,37 @@
                       <Component id="lblTitle" max="32767" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="82" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="150" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lblName" alignment="1" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblNUID" alignment="1" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblPosition" alignment="1" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblOfficeUnit" alignment="1" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblJobTitle" alignment="1" min="-2" max="-2" attributes="0"/>
                           <Component id="lblAddress" alignment="1" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblPhone" alignment="1" min="-2" max="-2" attributes="0"/>
+                          <Component id="lbPhone" alignment="1" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblP" alignment="1" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblName" alignment="1" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblYears" alignment="1" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Component id="fieldName" pref="93" max="32767" attributes="0"/>
-                          <Component id="fieldPosition" alignment="0" max="32767" attributes="0"/>
-                          <Component id="fieldNUID" alignment="0" max="32767" attributes="0"/>
-                          <Component id="fieldAddress" alignment="0" max="32767" attributes="0"/>
-                          <Component id="fieldPhone" alignment="0" max="32767" attributes="0"/>
+                          <Component id="fieldOfficeUnit" max="32767" attributes="0"/>
+                          <Component id="fieldAddress" alignment="0" pref="170" max="32767" attributes="0"/>
+                          <Component id="fieldTitle" alignment="0" max="32767" attributes="0"/>
+                          <Component id="fieldPhone" max="32767" attributes="0"/>
+                          <Component id="fieldID" alignment="0" max="32767" attributes="0"/>
+                          <Component id="fieldName" alignment="0" max="32767" attributes="0"/>
+                          <Component id="fieldYears" max="32767" attributes="0"/>
                       </Group>
                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                   </Group>
               </Group>
-              <EmptySpace min="-2" pref="189" max="-2" attributes="0"/>
+              <EmptySpace pref="157" max="32767" attributes="0"/>
           </Group>
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
               <Component id="Back" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="32767" attributes="0"/>
+              <Component id="btnUpdate" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="39" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -68,13 +74,13 @@
               </Group>
               <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="lblPosition" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="fieldPosition" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="lblP" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="fieldID" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="lblNUID" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="fieldNUID" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="lbPhone" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="fieldPhone" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
@@ -83,11 +89,24 @@
               </Group>
               <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="lblPhone" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="fieldPhone" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="lblJobTitle" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="fieldTitle" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace pref="135" max="32767" attributes="0"/>
-              <Component id="Back" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="fieldOfficeUnit" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="lblOfficeUnit" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="lblYears" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="fieldYears" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="Back" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnUpdate" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
               <EmptySpace min="-2" pref="68" max="-2" attributes="0"/>
           </Group>
       </Group>
@@ -109,16 +128,16 @@
         <Property name="text" type="java.lang.String" value="Name:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JLabel" name="lblPosition">
+    <Component class="javax.swing.JLabel" name="lblP">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Position:"/>
+        <Property name="text" type="java.lang.String" value="Person ID:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="fieldPosition">
+    <Component class="javax.swing.JTextField" name="fieldID">
     </Component>
-    <Component class="javax.swing.JLabel" name="lblNUID">
+    <Component class="javax.swing.JLabel" name="lbPhone">
       <Properties>
-        <Property name="text" type="java.lang.String" value="NUID:"/>
+        <Property name="text" type="java.lang.String" value="Phone:"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="lblAddress">
@@ -126,16 +145,16 @@
         <Property name="text" type="java.lang.String" value="Address:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="fieldNUID">
+    <Component class="javax.swing.JTextField" name="fieldPhone">
     </Component>
     <Component class="javax.swing.JTextField" name="fieldAddress">
     </Component>
-    <Component class="javax.swing.JLabel" name="lblPhone">
+    <Component class="javax.swing.JLabel" name="lblJobTitle">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Phone:"/>
+        <Property name="text" type="java.lang.String" value="Title:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="fieldPhone">
+    <Component class="javax.swing.JTextField" name="fieldTitle">
     </Component>
     <Component class="javax.swing.JButton" name="Back">
       <Properties>
@@ -143,6 +162,28 @@
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BackActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JTextField" name="fieldOfficeUnit">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblOfficeUnit">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Office Unit:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblYears">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Years as Employee:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="fieldYears">
+    </Component>
+    <Component class="javax.swing.JButton" name="btnUpdate">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Updated"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnUpdateActionPerformed"/>
       </Events>
     </Component>
   </SubComponents>

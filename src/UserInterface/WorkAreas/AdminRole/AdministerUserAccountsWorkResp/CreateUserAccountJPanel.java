@@ -54,6 +54,8 @@ public class CreateUserAccountJPanel extends javax.swing.JPanel {
         fieldUsername = new javax.swing.JTextField();
         fieldPassword = new javax.swing.JTextField();
 
+        setBackground(new java.awt.Color(0, 153, 153));
+
         lblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lblTitle.setText("Create User Account");
 

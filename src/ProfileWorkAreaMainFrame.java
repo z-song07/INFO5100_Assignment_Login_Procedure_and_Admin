@@ -136,10 +136,13 @@ public class ProfileWorkAreaMainFrame extends javax.swing.JFrame {
 
         SplitHomeArea.setLeftComponent(actionsidejpanel);
 
+        CardSequencePanel.setBackground(new java.awt.Color(255, 255, 204));
         CardSequencePanel.setLayout(new java.awt.CardLayout());
 
+        WelcomeJPanel.setBackground(new java.awt.Color(255, 255, 204));
         WelcomeJPanel.setMaximumSize(new java.awt.Dimension(327, 32767));
 
+        lblTitle.setBackground(new java.awt.Color(255, 255, 204));
         lblTitle.setFont(new java.awt.Font("Dialog", 1, 36)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(102, 153, 255));
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);

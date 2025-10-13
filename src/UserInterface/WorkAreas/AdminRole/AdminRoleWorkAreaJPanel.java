@@ -16,7 +16,6 @@ import UserInterface.WorkAreas.AdminRole.AdministerUserAccountsWorkResp.ManageUs
 import UserInterface.WorkAreas.AdminRole.ManageFaculty.ManageFacultyJPanel;
 import UserInterface.WorkAreas.AdminRole.ManagePersonnelWorkResp.ManagePersonsJPanel;
 import UserInterface.WorkAreas.AdminRole.ManageStudent.ManageStudentJPanel;
-import UserInterface.WorkAreas.Common.ManageProfileJPanel;
 import java.awt.CardLayout;
 
 import javax.swing.JPanel;
